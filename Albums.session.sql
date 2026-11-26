@@ -1,4 +1,7 @@
-UPDATE Albums
-SET dateReleased = '2025-07-23',
-    description = 'Third Album by Peter Groslouis'
-WHERE id = 2
+CREATE TABLE IF NOT EXISTS Albums (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    released TEXT NOT NULL,
+    dateReleased TEXT NOT NULL,
+    description TEXT
+);
