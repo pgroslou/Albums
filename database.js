@@ -2,12 +2,12 @@
 const sqlite3 = require('sqlite3').verbose();
 
 // Open or create the database file
-const db = new sqlite3.Database('./Albums.db', (err) => {
+const db = new sqlite3.Database('./Albums', (err) => {
     if (err) {
         console.error('Error opening database:', err.message);
     } else {
         console.log('Connected to the SQLite database.');
-        
+
         // Initialize the table
         db.run(`
             CREATE TABLE IF NOT EXISTS Albums (
@@ -22,17 +22,24 @@ const db = new sqlite3.Database('./Albums.db', (err) => {
             }
         });
 
-        // db.run(`
-        //     CREATE TABLE IF NOT EXISTS vstdbaccounts (
-        //         id INTEGER PRIMARY KEY AUTOINCREMENT,
-        //         username TEXT NOT NULL,
-        //         pword TEXT NOT NULL                
-        //     )
-        // `, (tableErr) => {
-        //     if (tableErr) {
-        //         console.error('Error creating vstdbaccounts table:', tableErr.message);
-        //     }
-        // });
+        db.run(`
+            CREATE TABLE IF NOT EXISTS Songs (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                AlbumId INTEGER NOT NULL,
+                AlbumOrder INTEGER NOT NULL,
+                SongName TEXT NOT NULL,
+                RunTime TEXT NOT NULL,
+                Singer TEXT,
+                Leveled BOOLEAN DEFAULT FALSE,
+                Ready BOOLEAN DEFAULT FALSE,
+                VolAdjustment INTEGER DEFAULT 0,
+                description TEXT);                 
+             )
+         `, (tableErr) => {
+            if (tableErr) {
+                console.error('Error creating Songs table:', tableErr.message);
+            }
+        });
 
         // db.run(`
         //     CREATE TABLE IF NOT EXISTS VSTDownloads (
