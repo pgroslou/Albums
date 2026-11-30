@@ -23,7 +23,7 @@ const db = new sqlite3.Database('./Albums', (err) => {
         });
 
         db.run(`
-            CREATE TABLE IF NOT EXISTS Songs (
+           CREAT E TABLE IF NOT EXISTS Songs (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 AlbumId INTEGER NOT NULL,
                 AlbumOrder INTEGER NOT NULL,

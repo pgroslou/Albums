@@ -4,32 +4,32 @@ const path = require('path');
 
 const args = process.argv;
 
-if(args.length < 3) {
+if (args.length < 3) {
     console.log('Usage: node import.js <filename.csv>');
     return;
 }
 
 const filename = args[2];
 
-const db = new sqlite3.Database('./products.db', (err) => {
+const db = new sqlite3.Database('./albums', (err) => {
     if (err) {
         console.error('Error opening database:', err.message);
     } else {
         console.log('Connected to the SQLite database.');
-        
+
         // Initialize the table
         db.run(`
-            CREATE TABLE IF NOT EXISTS vstplugins (
+            CREATE TABLE IF NOT EXISTS Songs (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
-                name TEXT NOT NULL,
-                type TEXT NOT NULL,
-                category TEXT NOT NULL,
-                description TEXT,
-                standalone TEXT,
-                vstversion TEXT,
-                folder TEXT,
-                plugincode TEXT
-            )
+                AlbumId INTEGER NOT NULL,
+                AlbumOrder INTEGER NOT NULL,
+                SongName TEXT NOT NULL,
+                RunTime TEXT NOT NULL,
+                Singer TEXT,
+                Leveled BOOLEAN DEFAULT FALSE,
+                Ready BOOLEAN DEFAULT FALSE,
+                VolAdjustment INTEGER DEFAULT 0,
+                description TEXT);
         `, (tableErr) => {
             if (tableErr) {
                 console.error('Error creating table:', tableErr.message);
@@ -41,12 +41,12 @@ const db = new sqlite3.Database('./products.db', (err) => {
         console.log(csv);
 
         for (const line of csv) {
-            if (!line.trim()) 
+            if (!line.trim())
                 continue;
-            const [name, type, category, description] = line.split(',');
-            
-            db.prepare('INSERT INTO vstplugins (name, type, category, description, standalone, vstversion, folder, plugincode) VALUES (?, ?, ?, ?)').run(name, type, category, description);          
-            
+            const [AlbumId, AlbumOrder, SongName, Singer, RunTime, Leveled, Ready, VolAdjustment, description] = line.split(',');
+
+            db.prepare('INSERT INTO Songs (AlbumId, AlbumOrder, SongName, Singer, RunTime, Leveled, Ready, VolAdjustment, description) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)').run(AlbumId, AlbumOrder, SongName, Singer, RunTime, Leveled, Ready, VolAdjustment, description);
+
         }
 
     }

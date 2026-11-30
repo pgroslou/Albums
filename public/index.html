@@ -11,65 +11,64 @@
 <body>
     <h1>List of Albums by Peter Groslouis</h1>
     <br/>
-    <table id="Albums">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Released</th>
-                <th>Release Date</th>
-                <th>Description</th>
-                <th>Album Cover</th>
-            </tr>
-        </thead>
-        <tbody id="album-tbody">
-        <!-- Rows will be inserted here by JavaScript -->
-
-        </tbody>
-    </table>
+    <div id="album-container" class="container">
+        <div>
+            <table id="Albums">
+                <!-- <thead>
+                    <tr>                
+                        <th scope="col">Name</th>                
+                        <th scope="col">Release Date</th>
+                        <th scope="col">Description</th>
+                        <th scope="col">Album Cover</th>
+                    </tr>
+                </thead> -->
+                <tbody id="album-tbody">
+                <!-- Rows will be inserted here by JavaScript -->
+        
+                </tbody>
+            </table>            
+        </div>
+        <div>
+            <table id="Songs">
+                <thead>
+                    <tr>                        
+                        <th></th>                        
+                        <th>Song Name</th>
+                        <th>Runtime</th>                                                
+                    </tr>
+                </thead>
+                <tbody id="song-tbody">
+                <!-- Rows will be inserted here by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
     <br>
     <!-- Create table for Songs -->
-    <table id="Songs">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Album Name</th>
-                <th>Song Name</th>
-                <th>Album Order</th>
-                <th>Run Time</th>
-                <th>Singer</th>
-                <th>Leveled</th>
-                <th>Ready</th>
-                <th>Volume Adjustment</th>
-                <th>Description</th>
-            </tr>
-        </thead>
-        <tbody id="song-tbody">
-        <!-- Rows will be inserted here by JavaScript -->
-        </tbody>
-    </table>
     <template id="album-row-template">
         <tr>
-            <td class="id"></td>
-            <td class="name"></td>
-            <td class="released"></td>
-            <td class="dateReleased"></td>
-            <td class="description"></td>
-            <td class="albumCover"><img src="" alt="Album Cover" /></td>
+            <td><a href="#Songs"></a></td>
+            <td rowspan="3"><img src="" alt="Album Cover" /></td>
         </tr>
+        <tr>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>            
+        </tr>
+        <!-- </tr> -->
     </template>
     <template id="song-row-template">
         <tr>
+            <td></td>            
+            <td></td>
+            <td></td>
+            <!-- <td></td>
             <td></td>
             <td></td>
             <td></td>
             <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
+            <td></td> -->
         </tr>
 </body>
 </html>
