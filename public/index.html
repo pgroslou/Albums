@@ -8,28 +8,21 @@
     <script defer src="actions.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2"></script>
 </head>
-<body>
+<body id="body">
     <h1>List of Albums by Peter Groslouis</h1>
     <br/>
     <div id="album-container" class="container">
         <div>
             <table id="Albums">
-                <!-- <thead>
-                    <tr>                
-                        <th scope="col">Name</th>                
-                        <th scope="col">Release Date</th>
-                        <th scope="col">Description</th>
-                        <th scope="col">Album Cover</th>
-                    </tr>
-                </thead> -->
+                <caption>Albums</caption>                
                 <tbody id="album-tbody">
-                <!-- Rows will be inserted here by JavaScript -->
-        
+                <!-- Rows will be inserted here by JavaScript -->        
                 </tbody>
             </table>            
         </div>
         <div>
             <table id="Songs">
+                <caption id="CaptionSongs">Songs</caption>
                 <thead>
                     <tr>                        
                         <th></th>                        
@@ -44,10 +37,10 @@
         </div>
     </div>
     <br>
-    <!-- Create table for Songs -->
+    <!-- Create table for Albums -->
     <template id="album-row-template">
         <tr>
-            <td><a href="#Songs"></a></td>
+            <td><a href="#body"></a></td>
             <td rowspan="3"><img src="" alt="Album Cover" /></td>
         </tr>
         <tr>
@@ -55,20 +48,14 @@
         </tr>
         <tr>
             <td></td>            
-        </tr>
-        <!-- </tr> -->
+        </tr>        
     </template>
+    <!-- Create table for Songs -->
     <template id="song-row-template">
         <tr>
             <td></td>            
             <td></td>
-            <td></td>
-            <!-- <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td> -->
+            <td></td>            
         </tr>
 </body>
 </html>

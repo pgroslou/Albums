@@ -19,11 +19,8 @@ async function loadAlbums() {
         clone = document.importNode(albumTemplate.content, true);
         td = clone.querySelectorAll("td");
         link = clone.querySelector("a");
-        // td[0].textContent = result.data[i].id;
-        // td[0].innerHTML = `<a href="" onclick="loadSongs(${result.data[i].id})">${result.data[i].name}</a>`;
         link.textContent = result.data[i].name;
-        link.setAttribute("onclick", `loadSongs(${result.data[i].id})`);
-        // td[2].textContent = result.data[i].released;
+        link.setAttribute("onclick", `loadSongs(${result.data[i].id}, '${result.data[i].name}')`);
         td[1].querySelector("img").src = `images/${result.data[i].name}.jpg`; // Assuming the image filename is based on the album name
         td[2].textContent = result.data[i].dateReleased;
         td[3].textContent = result.data[i].description;
@@ -32,10 +29,19 @@ async function loadAlbums() {
     }
 }
 
-async function loadSongs(id) {
+async function loadSongs(id, albumName) {
+
+    const captionSongs = document.querySelector("#CaptionSongs");
+
+    if (albumName === undefined || albumName === null) {
+        captionSongs.textContent = "Songs";
+    } else {
+        captionSongs.textContent = `Songs from ${albumName}`;
+    }
 
     if (id === undefined || id === null) {
-        url = '/songs';
+        // url = '/songs';
+        return;
     } else {
         url = `/songs/${id}`;
     }
@@ -44,24 +50,24 @@ async function loadSongs(id) {
 
     const response = await fetch(url);
     const result = await response.json();
+    const songs = result.data;
 
-    for (let x = 0; x < result.data.length; x++) {
+    songs.sort((a, b) => a.AlbumOrder - b.AlbumOrder); // Sort songs by AlbumOrder
+
+
+    for (let x = 0; x < songs.length; x++) {
 
         clone = document.importNode(songTemplate.content, true);
         td = clone.querySelectorAll("td");
         td[0].textContent = result.data[x].AlbumOrder;
-        // td[1].textContent = result.data[x].id;
-        // td[1].textContent = result.data[x].name;
         td[1].textContent = result.data[x].SongName;
-        td[2].textContent = result.data[x].RunTime;
-        // td[5].textContent = result.data[x].Singer;
-        // td[6].textContent = result.data[x].Leveled ? "Yes" : "No"; // Display "Yes" or "No" based on the boolean value
-        // td[7].textContent = result.data[x].Ready ? "Yes" : "No"; // Display "Yes" or "No" based on the boolean value
-        // td[8].textContent = result.data[x].VolAdjustment;
-        // td[9].textContent = result.data[x].description;
+        td[2].textContent = result.data[x].RunTime.replace('0:0', ''); // Remove leading "0:0" if present
 
         tbodySong.appendChild(clone);
     }
+    const summaryRow = document.createElement("tr");
+    summaryRow.innerHTML = `<td></td><td style="text-align: right;">Total:  </td><td>${toTimeString(songs.reduce((total, song) => total + toSeconds(song.RunTime), 0))}</td>`;
+    tbodySong.appendChild(summaryRow);
 }
 
 function clearTable(tableBody) {
@@ -71,6 +77,19 @@ function clearTable(tableBody) {
             tableBody.removeChild(row);
         });
     }
+}
+
+function toSeconds(timeStr) {
+    const [h = 0, m = 0, s = 0] = timeStr.split(':').map(Number);
+    return h * 3600 + m * 60 + s;
+}
+
+function toTimeString(totalSeconds) {
+    const h = Math.floor(totalSeconds / 3600);
+    const m = Math.floor((totalSeconds % 3600) / 60);
+    const s = totalSeconds % 60;
+    return [h, m, s].map(n => String(n).padStart(2, '0')).join(':').replace(/^00:/, '');
+    // return [h, m, s].map(n => String(n)).join(':');
 }
 
 loadAlbums();
