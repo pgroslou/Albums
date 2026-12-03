@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Songs</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="actionsManageSongs.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2"></script>
+</head>
+<body>
+    <h1>Manage Songs</h1>
+    <a href="index.html">< Back to Home</a>
+    <br>
+    <table id="MngSongs">
+        <caption>Manage Songs</caption>   
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Album Name</th>
+                <th>Album Order</th>
+                <th>Song Name</th>
+                <th>Runtime</th>
+                <th>Singer</th>
+                <th>Leveled</th>
+                <th>Ready</th>
+                <th>Vol Adj</th>
+                <th>Description</th>
+            </tr>  
+        </thead>
+        <tbody id="Mng-song-tbody">
+        <!-- Rows will be inserted here by JavaScript -->        
+        </tbody>
+    </table>
+    <template id="Mng-song-row-template">
+        <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+    </template>
+</body>
+</html>

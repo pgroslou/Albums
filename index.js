@@ -43,7 +43,7 @@ app.get('/Songs', (req, res) => {
     Songs.description
   FROM Albums, Songs
   WHERE Albums.id = Songs.AlbumId
-  ORDER BY Songs.AlbumOrder ASC`;
+  ORDER BY Albums.name, Songs.AlbumOrder ASC`;
   // console.log(sql);
 
   db.all(sql, [], (err, rows) => {
