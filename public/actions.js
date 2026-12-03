@@ -33,16 +33,12 @@ async function loadSongs(id, albumName) {
 
     const captionSongs = document.querySelector("#CaptionSongs");
 
-    if (albumName === undefined || albumName === null) {
-        captionSongs.textContent = "Songs";
-    } else {
-        captionSongs.textContent = `Songs from ${albumName}`;
-    }
-
     if (id === undefined || id === null) {
         // url = '/songs';
+        captionSongs.textContent = "Songs";
         return;
     } else {
+        captionSongs.textContent = `Songs from ${albumName}`;
         url = `/songs/${id}`;
     }
 
@@ -51,9 +47,6 @@ async function loadSongs(id, albumName) {
     const response = await fetch(url);
     const result = await response.json();
     const songs = result.data;
-
-    songs.sort((a, b) => a.AlbumOrder - b.AlbumOrder); // Sort songs by AlbumOrder
-
 
     for (let x = 0; x < songs.length; x++) {
 

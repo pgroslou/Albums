@@ -16,7 +16,7 @@ app.use(express.static('public')); // Serves your HTML UI
 // GET: Retrieve all Albums records
 app.get('/Albums', (req, res) => {
 
-  let sql = `SELECT * FROM Albums;`;
+  let sql = `SELECT * FROM Albums ORDER BY dateReleased DESC;`;
   // console.log(sql);
 
   db.all(sql, [], (err, rows) => {
@@ -42,7 +42,8 @@ app.get('/Songs', (req, res) => {
     Songs.VolAdjustment,
     Songs.description
   FROM Albums, Songs
-  WHERE Albums.id = Songs.AlbumId`;
+  WHERE Albums.id = Songs.AlbumId
+  ORDER BY Songs.AlbumOrder ASC`;
   // console.log(sql);
 
   db.all(sql, [], (err, rows) => {
@@ -67,12 +68,24 @@ app.get('/Songs/:albumid', (req, res) => {
     Songs.VolAdjustment,
     Songs.description
   FROM Albums, Songs
-  WHERE Albums.id = Songs.AlbumId AND Songs.AlbumId = ?`;
+  WHERE Albums.id = Songs.AlbumId AND Songs.AlbumId = ?
+  ORDER BY Songs.AlbumOrder ASC`;
   // console.log(sql);
 
   db.all(sql, [req.params.albumid], (err, rows) => {
     if (err) return res.status(500).json({ error: err.message });
     res.json({ data: rows });
+  });
+});
+
+// POST: Add a new Album
+app.post('/album', (req, res) => {
+  const { name, released, dateReleased, description } = req.body;
+  const sql = 'INSERT INTO Albums (name, released, dateReleased, description) VALUES (?, ?, ?, ?)';
+
+  db.run(sql, [name, released, dateReleased, description], function (err) {
+    if (err) return res.status(500).json({ error: err.message });
+    res.status(200).json({ id: this.lastID, name, released, dateReleased, description });
   });
 });
 
@@ -107,52 +120,37 @@ app.get('/Songs/:albumid', (req, res) => {
 //     });
 // });
 
-// POST: Add a new product
-// app.post('/api/vstplugins', (req, res) => {
-//     const { name, type, category, description, standalone, vstversion, folder, plugincode } = req.body;
-//     const sql = 'INSERT INTO vstplugins (name, type, category, description, standalone, vstversion, folder, plugincode) VALUES (?, ?, ?, ?, ?, ?, ?, ?)';
-//     const sql2 = 'INSERT INTO Search (name, type, category, folder) VALUES (?, ?, ?, ?)';
 
-//     db.run(sql, [name, type, category, description, standalone, vstversion, folder, plugincode], function (err) {
-//       if (err) return res.status(500).json({ error: err.message });      
-//       res.status(200).json({ id: this.lastID, name, type, category, description, standalone, vstversion, folder, plugincode });
-//     });
+// PATCH: Update Album record
+app.patch('/albums/:id', (req, res) => {
+  const { id } = req.params;
+  const { name, released, dateReleased, description } = req.body;
+  const sql = `UPDATE Albums SET name=?, released=?, dateReleased=?, description=? WHERE id=${id}`;
+  // const sql2 = `UPDATE Search SET name=?, type=?, category=?, folder=? WHERE name='${name}'`;    
+  // console.log(sql);
+  // console.log(sql2);
 
-//     db.run(sql2, [name, type, category, folder], function (err) {
-//       if (err) return res.status(500).json({ error: err.message });
-//       res.status(200);  //.json({ name, type, category, folder });
-//     });
-// });
+  db.run(sql, [name, released, dateReleased, description], function (err) {
+    if (err) return res.status(500).json({ error: err.message });
+    res.status(200).json({ id: this.lastID, name, released, dateReleased, description });
+  });
 
-// PATCH: Update record
-// app.patch('/api/vstplugins/:id', (req, res) => {
-//     const { id } = req.params;
-//     const { name, type, category, description, standalone, vstversion, folder, plugincode } = req.body;
-//     const sql = `UPDATE vstplugins SET name=?, type=?, category=?, description=?, standalone=?, vstversion=?, folder=?, plugincode=?
-// WHERE id=${id}`;  
-//     const sql2 = `UPDATE Search SET name=?, type=?, category=?, folder=? WHERE name='${name}'`;    
-//     // console.log(sql);
-//     // console.log(sql2);
+  // console.log(`Album with ID ${id} updated: name=${name}, released=${released}, dateReleased=${dateReleased}, description=${description}`);
 
-//     db.run(sql, [name, type, category, description, standalone, vstversion, folder, plugincode], function (err) {
-//       if (err) return res.status(500).json({ error: err.message });
-//       res.status(200).json({ id: this.lastID, name, type, category, description, standalone, vstversion, folder, plugincode });        
-//     });     
+  // db.run(sql2, [name, type, category, folder], function (err) {
+  //     if (err) return res.status(500).json({ error: err.message });
+  //     res.status(200);
+  // }); 
+});
 
-//     db.run(sql2, [name, type, category, folder], function (err) {
-//         if (err) return res.status(500).json({ error: err.message });
-//         res.status(200);
-//     }); 
-// });
+app.get('/albums/:id', (req, res) => {
+  const sql = `SELECT * FROM albums WHERE id = ?`;
 
-// app.get('/api/vstplugins/:id', (req, res) => {     
-//     const sql = `SELECT * FROM vstplugins WHERE id = ?`;                
-
-//     db.all(sql, req.params.id, (err, rows) => {
-//         if (err) return res.status(500).json({ error: err.message });
-//         res.json({ data: rows });           
-//     });
-// });
+  db.all(sql, req.params.id, (err, rows) => {
+    if (err) return res.status(500).json({ error: err.message });
+    res.json({ data: rows });
+  });
+});
 
 // PATCH: VSTDownloads
 // app.patch('/VSTDownloads/:id', (req, res) => {

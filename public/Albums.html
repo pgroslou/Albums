@@ -10,8 +10,49 @@
 </head>
 <body>
     <h1>Manage Album List</h1>
+    <a href="index.html">< Back to Home</a>
+    <br>
+    <br>
+    <div id="Mng-album-form-container" class="container">
+        <div>                
+                <p>Use this form to add or update the albums in the list below.</p>
+
+            <form id="Mng-album-form">
+                <label for="Mng-album-id">ID:</label><br>
+                <input type="text" id="Mng-album-id" placeholder="ID" name="id"/><br>
+                <label for="Mng-album-name">Album Name:</label><br>
+                <input type="text" id="Mng-album-name" placeholder="Album Name" name="name" required /><br>
+                <label for="Mng-album-released">Released:</label>
+                <input type="checkbox" id="Mng-album-released" name="released" value="Yes"/><br>
+                <label for="Mng-album-dateReleased">Date Released:</label><br>
+                <input type="date" id="Mng-album-dateReleased" name="dateReleased" required /><br>
+                <label for="Mng-album-description">Description:</label><br>
+                <textarea id="Mng-album-description" placeholder="Description" name="description"></textarea><br>
+                <button type="submit" class="formAction" id="Mng-album-form-submit">Add Album</button>
+                <button type="button" class="formAction" id="Mng-album-form-update">Update Album</button>
+                <button type="button" class="formAction" id="Mng-album-form-clear" onclick="cleartheForm()">Clear Form</button>
+            </form>
+        </div>
+        <div id="Mng-album-form-picture-container">
+            <p>Album Cover:</p>
+            <img id="Mng-album-form-picture" src=""  />
+        </div>        
+    </div>
+    <br>
+    <span id="ActionMsg"></span>
+    <br>
     <table id="MngAlbums">
-        <caption>Manage Albums</caption>                
+        <caption>Manage Albums</caption>   
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Album Name</th>
+                <th>Released</th>
+                <th>Date Released</th>
+                <th>Description</th>
+                <th>Album Cover</th>
+            </tr>  
+        </thead>
         <tbody id="Mng-album-tbody">
         <!-- Rows will be inserted here by JavaScript -->        
         </tbody>

@@ -1,2 +1,2 @@
-DELETE FROM Songs
-where id < 46;
+DELETE FROM Albums
+where id > 5;
