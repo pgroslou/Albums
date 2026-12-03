@@ -6,6 +6,8 @@ const songTemplate = document.querySelector("#song-row-template");
 
 let clone;
 let td;
+let url;
+let img;
 
 async function loadAlbums() {
     url = '/albums';
@@ -21,7 +23,10 @@ async function loadAlbums() {
         link = clone.querySelector("a");
         link.textContent = result.data[i].name;
         link.setAttribute("onclick", `loadSongs(${result.data[i].id}, '${result.data[i].name}')`);
-        td[1].querySelector("img").src = `images/${result.data[i].name}.jpg`; // Assuming the image filename is based on the album name
+        img = td[1].querySelector("img");
+        img.src = `images/${result.data[i].name}.jpg`; // Assuming the image filename is based on the album name
+        img.classList.add("fit-picture");
+        img.setAttribute("onclick", `loadSongs(${result.data[i].id}, '${result.data[i].name}')`);
         td[2].textContent = result.data[i].dateReleased;
         td[3].textContent = result.data[i].description;
 
@@ -34,7 +39,6 @@ async function loadSongs(id, albumName) {
     const captionSongs = document.querySelector("#CaptionSongs");
 
     if (id === undefined || id === null) {
-        // url = '/songs';
         captionSongs.textContent = "Songs";
         return;
     } else {

@@ -91,6 +91,25 @@ saveAlbum.addEventListener('click', async (e) => {
     listAlbums();
 });
 
+async function deleteAlbum() {
+    const id = document.getElementById('Mng-album-id').value;
+
+    if (!id) {
+        ActionMsg('Please select an album to delete.');
+        return;
+    }
+
+    if (confirm('Are you sure you want to delete this album?')) {
+        await fetch(`/albums/${id}`, {
+            method: 'DELETE'
+        });
+
+        ActionMsg('Album deleted!');
+        cleartheForm();
+        listAlbums();
+    }
+}
+
 // async function loadSongs(id, albumName) {
 
 //     const captionSongs = document.querySelector("#CaptionSongs");

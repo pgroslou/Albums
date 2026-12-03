@@ -152,94 +152,95 @@ app.get('/albums/:id', (req, res) => {
   });
 });
 
-// PATCH: VSTDownloads
-// app.patch('/VSTDownloads/:id', (req, res) => {
-//   const { id } = req.params;    
-//   const sql = `UPDATE VSTDownloads SET Downloads = COALESCE(Downloads, 0) + 1 WHERE VSTID = ?;`;        
+// DELETE: Remove an Album by ID
+app.delete('/albums/:id', (req, res) => {
+  const sql = 'DELETE FROM Albums WHERE id = ?';
+  // const sql2 = 'DELETE FROM Search WHERE name = ?';   
+  // const sql3 = 'DELETE FROM VSTDownloads WHERE VSTID = ?';        
 
-//   db.run(sql, id, function (err) {
-//     if (err) {
-//       console.log(err.message);
-//       return res.status(500).json({ error: err.message });    }
-//     res.status(200);
-//   }); 
-// });
+  db.run(sql, req.params.id, function (err) {
+    if (err) return res.status(500).json({ error: err.message });
+    res.json({ message: 'Deleted successfully' });
+  });
 
-// app.get('/VSTDownloads/:id', (req, res) => {     
-//     const sql = `SELECT * FROM VSTDownloads WHERE id = ?`;                    
+  // PATCH: VSTDownloads
+  // app.patch('/VSTDownloads/:id', (req, res) => {
+  //   const { id } = req.params;    
+  //   const sql = `UPDATE VSTDownloads SET Downloads = COALESCE(Downloads, 0) + 1 WHERE VSTID = ?;`;        
 
-//     db.all(sql, req.params.id, (err, rows) => {
-//         if (err) return res.status(500).json({ error: err.message });
-//         res.json({ data: rows });           
-//     });
-// });
+  //   db.run(sql, id, function (err) {
+  //     if (err) {
+  //       console.log(err.message);
+  //       return res.status(500).json({ error: err.message });    }
+  //     res.status(200);
+  //   }); 
+  // });
 
-// Add Downloads record...
-// app.post('/AddVSTDownloads/:vstid', (req, res) => {
+  // app.get('/VSTDownloads/:id', (req, res) => {     
+  //     const sql = `SELECT * FROM VSTDownloads WHERE id = ?`;                    
 
-//     const sql = `INSERT INTO VSTDownloads (VSTID, Downloads) VALUES (?, 0)`;        
+  //     db.all(sql, req.params.id, (err, rows) => {
+  //         if (err) return res.status(500).json({ error: err.message });
+  //         res.json({ data: rows });           
+  //     });
+  // });
 
-//     db.run(sql, [req.params.vstid], function (err) {
-//       if (err) return res.status(500).json({ error: err.message });
-//       res.status(200);  
-//     });
-// });
+  // Add Downloads record...
+  // app.post('/AddVSTDownloads/:vstid', (req, res) => {
+
+  //     const sql = `INSERT INTO VSTDownloads (VSTID, Downloads) VALUES (?, 0)`;        
+
+  //     db.run(sql, [req.params.vstid], function (err) {
+  //       if (err) return res.status(500).json({ error: err.message });
+  //       res.status(200);  
+  //     });
+  // });
 
 
-// Login query...
-// app.get('/login/:username/:pword', (req, res) => {     
-//     const { username, pword } = req.params;    
-//     const sql = `SELECT * FROM vstdbaccounts WHERE username = '${username}'`;                
-//     let token = 0;
-//     let errMsg = '';
+  // Login query...
+  // app.get('/login/:username/:pword', (req, res) => {     
+  //     const { username, pword } = req.params;    
+  //     const sql = `SELECT * FROM vstdbaccounts WHERE username = '${username}'`;                
+  //     let token = 0;
+  //     let errMsg = '';
 
-//     db.all(sql, [],  async (err, rows) => {     
+  //     db.all(sql, [],  async (err, rows) => {     
 
-//       if(rows.length) {        
-//         try {
-//           if(await bcrypt.compare(pword, rows[0].pword)) {        
-//             token = 1;                        
-//             errMsg = 'Login Successfull!';
-//           } else {
-//             errMsg = 'Password not Valid';             
-//           }
-//         } catch {
-//           res.status(500).send();
-//         }
-//       } else {
-//         errMsg = 'User Not Found';        
-//       }
-//       // console.log(errMsg);
+  //       if(rows.length) {        
+  //         try {
+  //           if(await bcrypt.compare(pword, rows[0].pword)) {        
+  //             token = 1;                        
+  //             errMsg = 'Login Successfull!';
+  //           } else {
+  //             errMsg = 'Password not Valid';             
+  //           }
+  //         } catch {
+  //           res.status(500).send();
+  //         }
+  //       } else {
+  //         errMsg = 'User Not Found';        
+  //       }
+  //       // console.log(errMsg);
 
-//       res.json({ data: rows, token: token, errMsg: errMsg });           
-//     });
-// });
+  //       res.json({ data: rows, token: token, errMsg: errMsg });           
+  //     });
+  // });
 
-// DELETE: Remove a product by ID
-// app.delete('/api/vstplugins/:id/:name', (req, res) => {
-//     const sql = 'DELETE FROM vstplugins WHERE id = ?';    
-//     const sql2 = 'DELETE FROM Search WHERE name = ?';   
-//     const sql3 = 'DELETE FROM VSTDownloads WHERE VSTID = ?';        
 
-//     db.run(sql, req.params.id, function (err) {
-//         if (err) return res.status(500).json({ error: err.message });
-//         res.json({ message: 'Deleted successfully' });        
-//     });    
+  // db.run(sql2, req.params.name, function (err) {
+  //     if (err) {
+  //       return res.status(500).json({ error: err.message }); 
+  //     }
+  //     res.status(200);
+  // });
 
-//     db.run(sql2, req.params.name, function (err) {
-//         if (err) {
-//           return res.status(500).json({ error: err.message }); 
-//         }
-//         res.status(200);
-//     });
-
-//     db.run(sql3, req.params.id, function (err) {
-//         if (err) {
-//           return res.status(500).json({ error: err.message }); 
-//         }
-//         res.status(200);
-//     });
-// });
+  // db.run(sql3, req.params.id, function (err) {
+  //     if (err) {
+  //       return res.status(500).json({ error: err.message }); 
+  //     }
+  //     res.status(200);
+  // });
+});
 
 // const DESTINATIONS = {
 //   plugins: 'public/plugins/',  

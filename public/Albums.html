@@ -14,9 +14,8 @@
     <br>
     <br>
     <div id="Mng-album-form-container" class="container">
-        <div>                
-                <p>Use this form to add or update the albums in the list below.</p>
-
+        <div>
+            <p>Use this form to Add or Update the albums in the list below.</p>
             <form id="Mng-album-form">
                 <label for="Mng-album-id">ID:</label><br>
                 <input type="text" id="Mng-album-id" placeholder="ID" name="id"/><br>
@@ -31,11 +30,12 @@
                 <button type="submit" class="formAction" id="Mng-album-form-submit">Add Album</button>
                 <button type="button" class="formAction" id="Mng-album-form-update">Update Album</button>
                 <button type="button" class="formAction" id="Mng-album-form-clear" onclick="cleartheForm()">Clear Form</button>
+                <button type="button" class="formAction" id="Mng-album-form-delete" onclick="deleteAlbum()">Delete Album</button>
             </form>
         </div>
         <div id="Mng-album-form-picture-container">
             <p>Album Cover:</p>
-            <img id="Mng-album-form-picture" src=""  />
+            <img id="Mng-album-form-picture" class="formPicture" src=""  />
         </div>        
     </div>
     <br>
