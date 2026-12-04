@@ -89,6 +89,17 @@ app.post('/album', (req, res) => {
   });
 });
 
+// POST: Add a new Song
+app.post('/song', (req, res) => {
+  const { AlbumId, AlbumOrder, SongName, RunTime, Singer, Leveled, Ready, VolAdjustment, description } = req.body;
+  const sql = 'INSERT INTO Songs (AlbumId, AlbumOrder, SongName, RunTime, Singer, Leveled, Ready, VolAdjustment, description) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)';
+
+  db.run(sql, [AlbumId, AlbumOrder, SongName, RunTime, Singer, Leveled, Ready, VolAdjustment, description], function (err) {
+    if (err) return res.status(500).json({ error: err.message });
+    res.status(200).json({ id: this.lastID, AlbumId, AlbumOrder, SongName, RunTime, Singer, Leveled, Ready, VolAdjustment, description });
+  });
+});
+
 // GET VSTDownloads records
 // app.get('/VSTDownloads', (req, res) => { 
 
@@ -145,6 +156,30 @@ app.patch('/albums/:id', (req, res) => {
 
 app.get('/albums/:id', (req, res) => {
   const sql = `SELECT * FROM albums WHERE id = ?`;
+
+  db.all(sql, req.params.id, (err, rows) => {
+    if (err) return res.status(500).json({ error: err.message });
+    res.json({ data: rows });
+  });
+});
+
+// PATCH: Update Song record
+app.patch('/patchsong/:id', (req, res) => {
+  const { id } = req.params;
+  const { AlbumId, AlbumOrder, SongName, RunTime, Singer, Leveled, Ready, VolAdjustment, description } = req.body;
+  const sql = `UPDATE Songs SET AlbumId=?, AlbumOrder=?, SongName=?, RunTime=?, Singer=?, Leveled=?, Ready=?, VolAdjustment=?, description=? WHERE id=${id}`;
+
+
+  db.run(sql, [AlbumId, AlbumOrder, SongName, RunTime, Singer, Leveled, Ready, VolAdjustment, description], function (err) {
+    if (err) return res.status(500).json({ error: err.message });
+    res.status(200).json({ id: this.lastID, AlbumId, AlbumOrder, SongName, RunTime, Singer, Leveled, Ready, VolAdjustment, description });
+  });
+
+});
+
+app.get('/getsong/:id', (req, res) => {
+  const sql = `SELECT * FROM Songs WHERE id = ?`;
+  // console.log(`Fetching song with ID: ${req.params.id} : ${sql}`);
 
   db.all(sql, req.params.id, (err, rows) => {
     if (err) return res.status(500).json({ error: err.message });

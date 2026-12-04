@@ -10,16 +10,64 @@
 </head>
 <body>
     <h1>Manage Songs</h1>
-    <a href="index.html">< Back to Home</a>
+    <a class="Mng-buttons" href="index.html">< Back to Home</a>
+    <a class="Mng-buttons" href="Albums.html">Manage Albums</a>    
+    <br><br>
+    <div id="Mng-album-form-container" class="container">
+        <div>
+            <p>Use this form to Add or Update the songs in the list below.</p>
+            <form id="Mng-song-form">
+                <label for="Mng-song-id">ID:</label><br>
+                <input type="text" id="Mng-song-id" placeholder="ID" name="id"/><br>
+
+                <label for="Mng-song-albumName">Album Name:</label><br>
+                <!-- <input type="text" id="Mng-song-albumName" placeholder="Album Name" name="albumName" required /><br> -->
+                <select id="Mng-song-albumName" name="AlbumId" required>
+                    <option value="">Select an Album</option>
+                    <!-- Album options will be populated by JavaScript -->
+                </select>
+                <br>
+                <label for="Mng-song-albumOrder">Album Order:</label><br>
+                <input type="number" id="Mng-song-albumOrder" placeholder="Album Order" name="AlbumOrder" required />
+                <br>
+                <label for="Mng-song-name">Song Name:</label><br>
+                <input type="text" id="Mng-song-name" placeholder="Song Name" name="SongName" required />
+                <br>
+                <label for="Mng-song-runtime">Runtime:</label><br>
+                <input type="text" id="Mng-song-runtime" placeholder="Runtime in 0:00:00 format" name="RunTime"/>
+                <br>
+                <label for="Mng-song-singer">Singer(s):</label><br>
+                <input type="text" id="Mng-song-singer" placeholder="Singer" name="Singer"/>
+                <br>
+                <label for="Mng-song-leveled">Leveled:</label>
+                <input type="checkbox" id="Mng-song-leveled" name="Leveled" Value="1"/>
+                
+                <label for="Mng-song-ready">Ready:</label>
+                <input type="checkbox" id="Mng-song-ready" name="Ready" value="1"/>
+                <br>
+                <label for="Mng-song-volAdj">Volume Adjustment:</label><br>
+                <input type="text" id="Mng-song-volAdj" name="VolAdjustment" placeholder="Volume Adjustment"/>
+                <br>
+                <label for="Mng-song-description">Description:</label><br>
+                <textarea id="Mng-song-description" placeholder="Description" name="description"></textarea><br>                
+                <button type="submit" class="formAction" id="Mng-song-form-submit">Add Song</button>
+                <button type="button" class="formAction" id="Mng-song-form-update">Update Song</button>
+                <button type="button" class="formAction" id="Mng-song-form-clear" onclick="cleartheForm()">Clear Form</button>
+                <button type="button" class="formAction" id="Mng-song-form-delete">Delete Song</button>
+            </form>
+        </div>
+    </div>
+    <br>
+    <span id="ActionMsg"></span>
     <br>
     <table id="MngSongs">
         <caption>Manage Songs</caption>   
         <thead>
             <tr>
                 <th>ID</th>
-                <th>Album Name</th>
-                <th>Album Order</th>
                 <th>Song Name</th>
+                <th>Album Order</th>
+                <th>Album Name</th>
                 <th>Runtime</th>
                 <th>Singer</th>
                 <th>Leveled</th>
@@ -35,7 +83,7 @@
     <template id="Mng-song-row-template">
         <tr>
             <td></td>
-            <td></td>
+            <td><a href="#body"></a></td>
             <td></td>
             <td></td>
             <td></td>
@@ -45,6 +93,9 @@
             <td></td>
             <td></td>
         </tr>
+    </template>
+    <template id="Mng-song-form-option">
+        <option></option>
     </template>
 </body>
 </html>

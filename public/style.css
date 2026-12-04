@@ -40,17 +40,41 @@ dialog::backdrop {
 }
 
 label {
+    /* margin: 1em; */
     padding: 8px;
     font-weight: bold;
     color: #222;
 }
 
-input:not(#standalone, #vstfile, #imgfile) {
+input {
+    margin: 0px 0px 10px 0px;
+    padding: 8px;
+    font-size: 1rem;
+    border-radius: 6px;
     width: 40ch;
+}
+
+#Mng-song-id,
+#Mng-song-albumOrder,
+#Mng-song-volAdj,
+#Mng-album-id {
+    width: 18ch;
+    margin: 0px 0px 10px 0px;
 }
 
 select {
     width: fit-content;
+    padding: 8px;
+    margin: 0px 0px 10px 0px;
+    font-size: 1rem;
+}
+
+#Mng-song-leveled,
+#Mng-song-ready,
+#Mng-album-released {
+    width: fit-content;
+    margin: 0px 0px 10px 0px;
+    text-align: left;
 }
 
 .modal {
@@ -148,18 +172,12 @@ form {
     color: #222;
 }
 
-input,
-select {
-    padding: 8px;
-    font-size: 1rem;
-    border-radius: 6px;
-}
-
 .formAction,
-.action-btn {
+.action-btn,
+.Mng-buttons {
     padding: 8px;
     cursor: pointer;
-    background: #292b2c;
+    background: #222;
     color: white;
     border: none;
     border-radius: 4px;
@@ -184,7 +202,8 @@ legend {
 }
 
 .formAction:hover,
-.action-btn:hover {
+.action-btn:hover,
+.Mng-buttons:hover {
     background: #bc2434;
 }
 
