@@ -68,24 +68,24 @@ saveSong.addEventListener('click', async (e) => {
     listSongs();
 });
 
-// async function deleteAlbum() {
-//     const id = document.getElementById('Mng-album-id').value;
+async function deleteSong() {
+    const id = document.getElementById('Mng-song-id').value;
 
-//     if (!id) {
-//         ActionMsg('Please select an album to delete.');
-//         return;
-//     }
+    if (!id) {
+        ActionMsg('Please select a song to delete.');
+        return;
+    }
 
-//     if (confirm('Are you sure you want to delete this album?')) {
-//         await fetch(`/albums/${id}`, {
-//             method: 'DELETE'
-//         });
+    if (confirm('Are you sure you want to delete this song?')) {
+        await fetch(`/songs/${id}`, {
+            method: 'DELETE'
+        });
 
-//         ActionMsg('Album deleted!');
-//         cleartheForm();
-//         listAlbums();
-//     }
-// }
+        ActionMsg('Song deleted!');
+        cleartheForm();
+        listSongs();
+    }
+}
 
 async function listSongs() {
 
@@ -128,20 +128,14 @@ async function addAlbumsToSelect() {
 
     const albumSelect = document.getElementById('Mng-song-albumName');
 
-    // console.log(`Populating album select with ${result.data.length} albums.`);
-
     for (let x = 0; x < result.data.length; x++) {
-
         clone = document.importNode(songOptionTemplate.content, true);
         let option = clone.querySelector("option");
         option.textContent = result.data[x].name;
         option.value = result.data[x].id;
-        // console.log(`Adding album option: ${option.textContent} (${option.value})`);
         albumSelect.appendChild(clone);
     }
 }
-
-
 
 function clearTable(tableBody) {
     // Remove existing rows from the table body

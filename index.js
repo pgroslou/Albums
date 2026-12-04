@@ -100,58 +100,16 @@ app.post('/song', (req, res) => {
   });
 });
 
-// GET VSTDownloads records
-// app.get('/VSTDownloads', (req, res) => { 
-
-//     let sql = `SELECT VSTDownloads.VSTID, vstplugins.name, VSTDownloads.Downloads 
-//     FROM vstplugins, VSTDownloads 
-//     WHERE VSTDownloads.VSTID = vstplugins.id
-//     ORDER BY vstplugins.name;`;
-
-//     db.all(sql, [], (err, rows) => {
-//         if (err) return res.status(500).json({ error: err.message });
-//         res.json({ data: rows });
-//     });
-// });
-
-// Full Text Search
-// app.get('/search/:item', (req, res) => {   
-
-//     const { item } = req.params;
-//     let i = item;
-//     if (item.includes('-')) {
-//       i = item.replace('-',' ');
-//     }
-
-//     let sql = `SELECT * FROM Search WHERE Search='${i}'`;        
-
-//     db.all(sql, [], (err, rows) => {
-//         if (err) return res.status(500).json({ error: err.message });
-//         res.json({ data: rows });
-//     });
-// });
-
-
 // PATCH: Update Album record
 app.patch('/albums/:id', (req, res) => {
   const { id } = req.params;
   const { name, released, dateReleased, description } = req.body;
   const sql = `UPDATE Albums SET name=?, released=?, dateReleased=?, description=? WHERE id=${id}`;
-  // const sql2 = `UPDATE Search SET name=?, type=?, category=?, folder=? WHERE name='${name}'`;    
-  // console.log(sql);
-  // console.log(sql2);
 
   db.run(sql, [name, released, dateReleased, description], function (err) {
     if (err) return res.status(500).json({ error: err.message });
     res.status(200).json({ id: this.lastID, name, released, dateReleased, description });
   });
-
-  // console.log(`Album with ID ${id} updated: name=${name}, released=${released}, dateReleased=${dateReleased}, description=${description}`);
-
-  // db.run(sql2, [name, type, category, folder], function (err) {
-  //     if (err) return res.status(500).json({ error: err.message });
-  //     res.status(200);
-  // }); 
 });
 
 app.get('/albums/:id', (req, res) => {
@@ -190,140 +148,22 @@ app.get('/getsong/:id', (req, res) => {
 // DELETE: Remove an Album by ID
 app.delete('/albums/:id', (req, res) => {
   const sql = 'DELETE FROM Albums WHERE id = ?';
-  // const sql2 = 'DELETE FROM Search WHERE name = ?';   
-  // const sql3 = 'DELETE FROM VSTDownloads WHERE VSTID = ?';        
 
   db.run(sql, req.params.id, function (err) {
     if (err) return res.status(500).json({ error: err.message });
     res.json({ message: 'Deleted successfully' });
   });
-
-  // PATCH: VSTDownloads
-  // app.patch('/VSTDownloads/:id', (req, res) => {
-  //   const { id } = req.params;    
-  //   const sql = `UPDATE VSTDownloads SET Downloads = COALESCE(Downloads, 0) + 1 WHERE VSTID = ?;`;        
-
-  //   db.run(sql, id, function (err) {
-  //     if (err) {
-  //       console.log(err.message);
-  //       return res.status(500).json({ error: err.message });    }
-  //     res.status(200);
-  //   }); 
-  // });
-
-  // app.get('/VSTDownloads/:id', (req, res) => {     
-  //     const sql = `SELECT * FROM VSTDownloads WHERE id = ?`;                    
-
-  //     db.all(sql, req.params.id, (err, rows) => {
-  //         if (err) return res.status(500).json({ error: err.message });
-  //         res.json({ data: rows });           
-  //     });
-  // });
-
-  // Add Downloads record...
-  // app.post('/AddVSTDownloads/:vstid', (req, res) => {
-
-  //     const sql = `INSERT INTO VSTDownloads (VSTID, Downloads) VALUES (?, 0)`;        
-
-  //     db.run(sql, [req.params.vstid], function (err) {
-  //       if (err) return res.status(500).json({ error: err.message });
-  //       res.status(200);  
-  //     });
-  // });
-
-
-  // Login query...
-  // app.get('/login/:username/:pword', (req, res) => {     
-  //     const { username, pword } = req.params;    
-  //     const sql = `SELECT * FROM vstdbaccounts WHERE username = '${username}'`;                
-  //     let token = 0;
-  //     let errMsg = '';
-
-  //     db.all(sql, [],  async (err, rows) => {     
-
-  //       if(rows.length) {        
-  //         try {
-  //           if(await bcrypt.compare(pword, rows[0].pword)) {        
-  //             token = 1;                        
-  //             errMsg = 'Login Successfull!';
-  //           } else {
-  //             errMsg = 'Password not Valid';             
-  //           }
-  //         } catch {
-  //           res.status(500).send();
-  //         }
-  //       } else {
-  //         errMsg = 'User Not Found';        
-  //       }
-  //       // console.log(errMsg);
-
-  //       res.json({ data: rows, token: token, errMsg: errMsg });           
-  //     });
-  // });
-
-
-  // db.run(sql2, req.params.name, function (err) {
-  //     if (err) {
-  //       return res.status(500).json({ error: err.message }); 
-  //     }
-  //     res.status(200);
-  // });
-
-  // db.run(sql3, req.params.id, function (err) {
-  //     if (err) {
-  //       return res.status(500).json({ error: err.message }); 
-  //     }
-  //     res.status(200);
-  // });
 });
 
-// const DESTINATIONS = {
-//   plugins: 'public/plugins/',  
-//   images: 'public/images/'
-// };
+// DELETE: Remove a Song by ID
+app.delete('/songs/:id', (req, res) => {
+  const sql = 'DELETE FROM Songs WHERE id = ?';
 
-// Upload Plugins...
-// const storage = multer.diskStorage({
-
-//   destination: (req, file, cb) => {    
-//     const dir = DESTINATIONS[req.body.fileupload];    
-//     if (!dir) return cb(new Error('Invalid destination'));
-//     cb(null, dir);
-//   },
-//   filename: (req, file, cb) => {
-//     // never trust the client's filename
-//     const fn = file.originalname;  
-//     cb(null, `${fn}`);
-//   }
-// });
-
-// const upload = multer({
-//   storage,
-//   limits: { fileSize: 5 * 1024 * 1024 * 100 }, // 524 MB
-//   fileFilter: (req, file, cb) => {
-//     const ok = "*.*";
-//     cb(ok ? null : new Error('Unsupported file type'), ok);
-//   }
-// });
-
-// app.post('/api/vstplugins/plugins', upload.array('files', 5), (req, res) => {
-
-//   if(!req.files.length) return res.status(400).send(`<h2>Error: No file(s) Selected</h2><br/><a href="/">Back Home</a>`); 
-//   let fl = req.files.map(f => f.filename);
-//   res.status(200).send(`<h2>File(s) uploaded: ${fl} </h2><br/><a href="/">Back Home</a>`);
-
-// });
-
-// app.use((err, req, res, next) => {
-
-//   if (err) {
-//     if (err.code === 'LIMIT_UNEXPECTED_FILE') {      
-//       return res.status(400).send(`<h2>Error: More than 5 files selected</h2><br/><a href="/">Back Home</a>`); 
-//     }    
-//     return res.status(400).send(`<h2>Error: ${err.message}</h2><br/><a href="/">Back Home</a>`); 
-//   }
-//   next(err);
-// });
+  db.run(sql, req.params.id, function (err) {
+    if (err) return res.status(500).json({ error: err.message });
+    res.json({ message: 'Deleted successfully' });
+  });
+});
 
 function isPortAvailable(port, host = 'localhost') {
   return new Promise((resolve) => {
