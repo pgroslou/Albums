@@ -8,6 +8,8 @@ let clone;
 let td;
 let url;
 let img;
+// let link;
+// let numSongs = 0;
 
 async function loadAlbums() {
     url = '/albums';
@@ -27,7 +29,7 @@ async function loadAlbums() {
         img.src = `images/${result.data[i].name}.jpg`; // Assuming the image filename is based on the album name
         img.classList.add("fit-picture");
         img.setAttribute("onclick", `loadSongs(${result.data[i].id}, '${result.data[i].name}')`);
-        td[2].textContent = `Released: ${result.data[i].dateReleased}`;
+        td[2].textContent = `Released: ${result.data[i].dateReleased} | Songs: ${await numSongs(result.data[i].id)}`;
         td[3].textContent = result.data[i].description;
 
         tbodyAlbum.appendChild(clone);
@@ -65,6 +67,15 @@ async function loadSongs(id, albumName) {
     const summaryRow = document.createElement("tr");
     summaryRow.innerHTML = `<td></td><td style="text-align: right;">Total:  </td><td>${toTimeString(songs.reduce((total, song) => total + toSeconds(song.RunTime), 0))}</td>`;
     tbodySong.appendChild(summaryRow);
+}
+
+async function numSongs(id) {
+
+    url = `/songs/${id}`;
+    const response = await fetch(url);
+    const result = await response.json();
+
+    return result.data.length;
 }
 
 function clearTable(tableBody) {
