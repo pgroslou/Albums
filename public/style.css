@@ -207,85 +207,6 @@ legend {
     background: #bc2434;
 }
 
-.GridLayout {
-    display: grid;
-    grid-auto-flow: dense;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
-    gap: 1em;
-    background-color: rgb(224, 223, 223);
-    padding: 8px;
-    align-items: start;
-    justify-items: center;
-}
-
-.GridLayout span {
-    font-size: 1rem;
-    font-family: sans-serif;
-    font-weight: bold;
-    color: rgb(44, 43, 43);
-}
-
-.GLitems {
-    background-color: rgb(240, 240, 240);
-    max-height: 100%;
-    border: 1px solid;
-    box-shadow: 10px 5px 5px darkgrey;
-    border-radius: 6px;
-    padding: 4%;
-    width: 210px;
-    height: 260px;
-}
-
-@media (max-width: 1000px) {
-    .GridLayout {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .GridLayout span {
-        font-size: 1.3rem;
-    }
-}
-
-.GLImage {
-    display: block;
-    width: 200px;
-    height: auto;
-    max-height: 198px;
-}
-
-.GLImage:hover {
-    cursor: pointer;
-}
-
-.img-wrap {
-    /* display: inline-block;  */
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-rows: 200px auto;
-    position: relative;
-}
-
-.img-wrap .popover {
-    display: none;
-    /* position: absolute; */
-    position: absolute;
-    top: 20%;
-    left: 0;
-    background: #222;
-    color: #fff;
-    padding: 8px 12px;
-    border-radius: 6px;
-    font-size: 14px;
-    align-items: center;
-    white-space: wrap;
-    z-index: 10;
-}
-
-.img-wrap:hover .popover {
-    display: block;
-}
-
 .midContainer {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -368,16 +289,18 @@ table {
 th {
     background-color: hsl(0 0% 0% / 0.05);
     color: #222;
-    /* display:table-header-group; */
+    /* display: table-header-group; */
     padding: 8px;
-    /* border: 0.5px solid #443838; */
+    border: 0.5px solid #443838;
+    border-style: none none solid none;
     font-size: 1rem;
     text-align: left;
     white-space: nowrap;
 }
 
 td {
-    /* border: 0.5px solid #443838; */
+    border: 0.5px solid #443838;
+    border-style: solid none solid none;
     padding: 10px;
     font-size: 1rem;
     text-align: left;
@@ -426,11 +349,11 @@ td {
     }
 }
 
-th.sortable:hover {
+/* th.sortable:hover {
     cursor: pointer;
     background: #bc2434;
     color: whitesmoke;
-}
+} */
 
 tr:nth-of-type(even) {
     background: hsl(0 0% 0% / 0.1);

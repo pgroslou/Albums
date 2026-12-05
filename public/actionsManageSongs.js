@@ -91,6 +91,7 @@ async function listSongs() {
 
     clearTable(tbodySongs);
     const url = '/songs';
+    let albumOrder;
 
     const response = await fetch(url);
     const result = await response.json();
@@ -100,24 +101,33 @@ async function listSongs() {
 
         clone = document.importNode(songTemplate.content, true);
         td = clone.querySelectorAll("td");
+        th = clone.querySelectorAll("th");
+
+        albumOrder = result.data[x].AlbumOrder;
+
+        if (albumOrder === 1) {
+            th[0].textContent = result.data[x].name;
+            th[0].setAttribute("colspan", "9");
+        } else {
+            th[0].style.display = 'none';
+        }
+
         td[0].textContent = result.data[x].id;
 
         let link = clone.querySelector("a");
         link.textContent = result.data[x].SongName;
         link.setAttribute("onclick", `loadSong(${result.data[x].id})`);
-
         td[2].textContent = result.data[x].AlbumOrder;
-        td[3].textContent = result.data[x].name;
-        td[4].textContent = result.data[x].RunTime.replace('0:0', ''); // Remove leading "0:0" if present        
-        td[5].textContent = result.data[x].Singer;
-        td[6].textContent = result.data[x].Leveled;
-        td[7].textContent = result.data[x].Ready;
-        td[8].textContent = result.data[x].VolAdjustment;
-        td[9].textContent = result.data[x].description;
+        td[3].textContent = result.data[x].RunTime.replace('0:0', ''); // Remove leading "0:0" if present        
+        td[4].textContent = result.data[x].Singer;
+        td[5].textContent = result.data[x].Leveled === 1 ? 'Yes' : 'No';
+        td[6].textContent = result.data[x].Ready === 1 ? 'Yes' : 'No';
+        td[7].textContent = result.data[x].VolAdjustment;
+        td[8].textContent = result.data[x].description;
         tbodySongs.appendChild(clone);
     }
     const summaryRow = document.createElement("tr");
-    summaryRow.innerHTML = `<td></td><td></td><td></td><td style="text-align: right;">Total:  </td><td>${toTimeString(songs.reduce((total, song) => total + toSeconds(song.RunTime), 0))}</td>`;
+    summaryRow.innerHTML = `<td></td><td></td><td style="text-align: right;">Total:  </td><td>${toTimeString(songs.reduce((total, song) => total + toSeconds(song.RunTime), 0))}</td>`;
     tbodySongs.appendChild(summaryRow);
 }
 

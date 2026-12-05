@@ -63,11 +63,13 @@
     <table id="MngSongs">
         <caption>Manage Songs</caption>   
         <thead>
+            <!-- <tr>
+                <th colspan="9">Album</th>
+            </tr> -->
             <tr>
                 <th>ID</th>
                 <th>Song Name</th>
-                <th>Album Order</th>
-                <th>Album Name</th>
+                <th>Album Order</th>                
                 <th>Runtime</th>
                 <th>Singer</th>
                 <th>Leveled</th>
@@ -82,6 +84,9 @@
     </table>
     <template id="Mng-song-row-template">
         <tr>
+            <th scope="row"></th>
+        </tr>
+        <tr>            
             <td></td>
             <td><a href="#body"></a></td>
             <td></td>
@@ -91,7 +96,7 @@
             <td></td>
             <td></td>
             <td></td>
-            <td></td>
+            <!-- <td></td> -->
         </tr>
     </template>
     <template id="Mng-song-form-option">

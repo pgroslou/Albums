@@ -27,7 +27,7 @@ async function loadAlbums() {
         img.src = `images/${result.data[i].name}.jpg`; // Assuming the image filename is based on the album name
         img.classList.add("fit-picture");
         img.setAttribute("onclick", `loadSongs(${result.data[i].id}, '${result.data[i].name}')`);
-        td[2].textContent = result.data[i].dateReleased;
+        td[2].textContent = `Released: ${result.data[i].dateReleased}`;
         td[3].textContent = result.data[i].description;
 
         tbodyAlbum.appendChild(clone);
