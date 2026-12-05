@@ -68,7 +68,9 @@ saveSong.addEventListener('click', async (e) => {
     listSongs();
 });
 
-async function deleteSong() {
+// Delete a product         
+function deleteSong() {
+
     const id = document.getElementById('Mng-song-id').value;
 
     if (!id) {
@@ -76,15 +78,32 @@ async function deleteSong() {
         return;
     }
 
-    if (confirm('Are you sure you want to delete this song?')) {
-        await fetch(`/songs/${id}`, {
-            method: 'DELETE'
-        });
+    const btnDel = document.getElementById("Mng-song-form-delete");
+    const modal = document.getElementById("delModal");
+    const btnYes = document.getElementById("btnDelYes");
+    const btnNo = document.getElementById("btnDelNo");
+    const n = document.getElementById('Mng-song-name').value;
+    const delMsg = `Are you sure you want to Delete: ${id}: ${n}?`;
 
-        ActionMsg('Song deleted!');
+    document.getElementById('delMsg').textContent = delMsg;
+
+    modal.showModal();
+
+    btnNo.addEventListener('click', () => {
+        modal.close();
+    });
+
+    btnYes.addEventListener('click', () => {
+        fetch(`/songs/${id}`, { method: 'DELETE' });
+
+        modal.close();
+
+        ActionMsg('Song Deleted!');
         cleartheForm();
         listSongs();
-    }
+
+
+    });
 }
 
 async function listSongs() {

@@ -89,7 +89,9 @@ saveAlbum.addEventListener('click', async (e) => {
     listAlbums();
 });
 
-async function deleteAlbum() {
+// Delete a product         
+function deleteAlbum() {
+
     const id = document.getElementById('Mng-album-id').value;
 
     if (!id) {
@@ -97,15 +99,31 @@ async function deleteAlbum() {
         return;
     }
 
-    if (confirm('Are you sure you want to delete this album?')) {
-        await fetch(`/albums/${id}`, {
-            method: 'DELETE'
-        });
+    const btnDel = document.getElementById("Mng-album-form-delete");
+    const modal = document.getElementById("delModal");
+    const btnYes = document.getElementById("btnDelYes");
+    const btnNo = document.getElementById("btnDelNo");
+    const n = document.getElementById('Mng-album-name').value;
+    const delMsg = `Are you sure you want to Delete: ${id}: ${n}, and the songs?`;
 
-        ActionMsg('Album deleted!');
+    document.getElementById('delMsg').textContent = delMsg;
+
+    modal.showModal();
+
+    btnNo.addEventListener('click', () => {
+        modal.close();
+    });
+
+    btnYes.addEventListener('click', () => {
+        fetch(`/albums/${id}`, { method: 'DELETE' });
+        fetch(`/songs/${id}`, { method: 'DELETE' });
+
+        modal.close();
+
+        ActionMsg('Album & Songs Deleted!');
         cleartheForm();
         listAlbums();
-    }
+    });
 }
 
 function clearTable(tableBody) {

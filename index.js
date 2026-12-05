@@ -151,7 +151,7 @@ app.delete('/albums/:id', (req, res) => {
 
   db.run(sql, req.params.id, function (err) {
     if (err) return res.status(500).json({ error: err.message });
-    res.json({ message: 'Deleted successfully' });
+    res.json({ message: 'Deleted Album successfully' });
   });
 });
 
@@ -162,6 +162,16 @@ app.delete('/songs/:id', (req, res) => {
   db.run(sql, req.params.id, function (err) {
     if (err) return res.status(500).json({ error: err.message });
     res.json({ message: 'Deleted successfully' });
+  });
+});
+
+// DELETE: Remove a Song by Album ID
+app.delete('/songs/:albumid', (req, res) => {
+  const sql = 'DELETE FROM Songs WHERE AlbumId = ?';
+
+  db.run(sql, req.params.albumid, function (err) {
+    if (err) return res.status(500).json({ error: err.message });
+    res.json({ message: 'Deleted Songs successfully' });
   });
 });
 
