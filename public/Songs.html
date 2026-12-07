@@ -56,16 +56,25 @@
                 <button type="button" class="formAction" id="Mng-song-form-delete" onclick="deleteSong()">Delete Song</button>
             </form>
         </div>
+        <div id="Mng-album-form-picture-container">
+            <p>Album Cover:</p>
+            <img id="Mng-album-form-picture" class="formPicture" src=""  />
+        </div> 
     </div>
+    <br>
+    <div>
+        <label for="AlbumFilter">Filter Albums:</label>
+        <select id="AlbumFilter" name="AlbumId" required>
+                <option value="">All Albums</option>
+                <!-- Album options will be populated by JavaScript -->
+        </select>
+    </div>  
     <br>
     <span id="ActionMsg"></span>
     <br>
     <table id="MngSongs">
         <caption>Manage Songs</caption>   
-        <thead>
-            <!-- <tr>
-                <th colspan="9">Album</th>
-            </tr> -->
+        <thead class="tHeader">            
             <tr>
                 <th>ID</th>
                 <th>Song Name</th>
@@ -86,7 +95,7 @@
         <tr>
             <th scope="row"></th>
         </tr>
-        <tr>            
+        <tr class="AlbumSongList">            
             <td></td>
             <td><a href="#body"></a></td>
             <td></td>

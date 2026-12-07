@@ -1,6 +1,8 @@
 const tbodySongs = document.querySelector("#Mng-song-tbody");
 const songTemplate = document.querySelector("#Mng-song-row-template");
 const songOptionTemplate = document.querySelector("#Mng-song-form-option");
+const albumSelect = document.getElementById('Mng-song-albumName');
+const albumFilter = document.getElementById('AlbumFilter');
 
 const form = document.querySelector("#Mng-song-form");
 const submitter = document.querySelector("#Mng-song-form-submit");
@@ -8,6 +10,7 @@ const saveSong = document.querySelector("#Mng-song-form-update");
 
 let clone;
 let td;
+let filter = 'All Albums';
 
 // Add Songs to the table
 form.addEventListener('submit', async (e) => {
@@ -45,6 +48,13 @@ async function loadSong(id) {
     document.getElementById('Mng-song-volAdj').value = result.data[0].VolAdjustment;
     document.getElementById('Mng-song-description').value = result.data[0].description;
 
+    const albumSelect = document.getElementById('Mng-song-albumName');
+    const albumName = albumSelect.options[albumSelect.selectedIndex].textContent;
+    document.getElementById("Mng-album-form-picture").src = `images/${albumName}.jpg`;
+
+    // console.log(albumSelect.options[albumSelect.selectedIndex].textContent);
+
+
     topOfPage();
 }
 
@@ -55,7 +65,6 @@ saveSong.addEventListener('click', async (e) => {
 
     const leveled = formData.get('Leveled') === null ? 0 : 1;
     const ready = formData.get('Ready') === null ? 0 : 1;
-    // console.log(`Form Data: ${JSON.stringify(Object.fromEntries(formData.entries()))}`);  
 
     await fetch(`/patchsong/${id}`, {
         method: 'PATCH',
@@ -68,7 +77,7 @@ saveSong.addEventListener('click', async (e) => {
     listSongs();
 });
 
-// Delete a product         
+// Delete a Song         
 function deleteSong() {
 
     const id = document.getElementById('Mng-song-id').value;
@@ -109,12 +118,20 @@ function deleteSong() {
 async function listSongs() {
 
     clearTable(tbodySongs);
+
     const url = '/songs';
+    let songs;
     let albumOrder;
+    let tmpAlbumName = '';
 
     const response = await fetch(url);
     const result = await response.json();
-    const songs = result.data;
+
+    if (!filter.includes('All Albums')) {
+        songs = result.data.filter(song => song.name === filter);
+    } else {
+        songs = result.data;
+    }
 
     for (let x = 0; x < songs.length; x++) {
 
@@ -122,31 +139,31 @@ async function listSongs() {
         td = clone.querySelectorAll("td");
         th = clone.querySelectorAll("th");
 
-        albumOrder = result.data[x].AlbumOrder;
-
-        if (albumOrder === 1) {
-            th[0].textContent = result.data[x].name;
+        if (tmpAlbumName !== songs[x].name) {
+            th[0].textContent = songs[x].name;
             th[0].setAttribute("colspan", "9");
         } else {
             th[0].style.display = 'none';
         }
 
-        td[0].textContent = result.data[x].id;
+        td[0].textContent = songs[x].id;
 
         let link = clone.querySelector("a");
-        link.textContent = result.data[x].SongName;
-        link.setAttribute("onclick", `loadSong(${result.data[x].id})`);
-        td[2].textContent = result.data[x].AlbumOrder;
-        td[3].textContent = result.data[x].RunTime.replace('0:0', ''); // Remove leading "0:0" if present        
-        td[4].textContent = result.data[x].Singer;
-        td[5].textContent = result.data[x].Leveled === 1 ? 'Yes' : 'No';
-        td[6].textContent = result.data[x].Ready === 1 ? 'Yes' : 'No';
-        td[7].textContent = result.data[x].VolAdjustment;
-        td[8].textContent = result.data[x].description;
+        link.textContent = songs[x].SongName;
+        link.setAttribute("onclick", `loadSong(${songs[x].id})`);
+        td[2].textContent = songs[x].AlbumOrder;
+        td[3].textContent = songs[x].RunTime.replace('0:0', ''); // Remove leading "0:0" if present        
+        td[4].textContent = songs[x].Singer;
+        td[5].textContent = songs[x].Leveled === 1 ? 'Yes' : 'No';
+        td[6].textContent = songs[x].Ready === 1 ? 'Yes' : 'No';
+        td[7].textContent = songs[x].VolAdjustment;
+        td[8].textContent = songs[x].description;
         tbodySongs.appendChild(clone);
+
+        tmpAlbumName = songs[x].name;
     }
     const summaryRow = document.createElement("tr");
-    summaryRow.innerHTML = `<td></td><td></td><td style="text-align: right;">Total:  </td><td>${toTimeString(songs.reduce((total, song) => total + toSeconds(song.RunTime), 0))}</td>`;
+    summaryRow.innerHTML = `<td></td><td style="text-align: right;">Totals:</td><td style="text-align: left;">${songs.length} Songs</td><td>${toTimeString(songs.reduce((total, song) => total + toSeconds(song.RunTime), 0))} h:m:s</td>`;
     tbodySongs.appendChild(summaryRow);
 }
 
@@ -154,17 +171,41 @@ async function addAlbumsToSelect() {
 
     const response = await fetch('/albums');
     const result = await response.json();
-
-    const albumSelect = document.getElementById('Mng-song-albumName');
+    let option;
 
     for (let x = 0; x < result.data.length; x++) {
         clone = document.importNode(songOptionTemplate.content, true);
-        let option = clone.querySelector("option");
+        option = clone.querySelector("option");
         option.textContent = result.data[x].name;
         option.value = result.data[x].id;
         albumSelect.appendChild(clone);
+
+        clone = document.importNode(songOptionTemplate.content, true);
+        option = clone.querySelector("option");
+        option.textContent = result.data[x].name;
+        option.value = result.data[x].id;
+        albumFilter.appendChild(clone);
     }
 }
+
+albumFilter.addEventListener('change', async (e) => {
+
+    const idx = e.target.selectedIndex;
+    filter = e.target.options[idx].textContent;
+    listSongs();
+});
+
+albumSelect.addEventListener('change', async (e) => {
+
+    const img = document.getElementById('Mng-album-form-picture');
+    const idx = e.target.selectedIndex;
+    if (idx === 0) {
+        img.src = '';
+        return;
+    }
+
+    img.src = `images/${e.target.options[idx].textContent}.jpg`;
+});
 
 function clearTable(tableBody) {
     // Remove existing rows from the table body
@@ -200,7 +241,7 @@ function ActionMsg(msg) {
 function cleartheForm() {
     form.reset();
     ActionMsg('');
-    // document.getElementById("Mng-album-form-picture").src = ``;
+    document.getElementById("Mng-album-form-picture").src = ``;
     // loadProducts('name','','grid', 'ASC');    
 }
 

@@ -29,7 +29,7 @@ async function loadAlbums() {
         img.src = `images/${result.data[i].name}.jpg`; // Assuming the image filename is based on the album name
         img.classList.add("fit-picture");
         img.setAttribute("onclick", `loadSongs(${result.data[i].id}, '${result.data[i].name}')`);
-        td[2].textContent = `Released: ${result.data[i].dateReleased} | Songs: ${await numSongs(result.data[i].id)}`;
+        td[2].textContent = `${result.data[i].dateReleased} | ${await numSongs(result.data[i].id)} Songs | ${toTimeString(await totalRunTime(result.data[i].id)).split(':')[0]} mins`;
         td[3].textContent = result.data[i].description;
 
         tbodyAlbum.appendChild(clone);
@@ -76,6 +76,15 @@ async function numSongs(id) {
     const result = await response.json();
 
     return result.data.length;
+}
+
+async function totalRunTime(id) {
+
+    url = `/songs/${id}`;
+    const response = await fetch(url);
+    const result = await response.json();
+
+    return result.data.reduce((total, song) => total + toSeconds(song.RunTime), 0);
 }
 
 function clearTable(tableBody) {

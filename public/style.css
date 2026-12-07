@@ -26,7 +26,7 @@ html:has(dialog[open]:modal) {
 }
 
 a {
-    color: whitesmoke;
+    color: #222;
     text-decoration: none;
     font-weight: bold;
 }
@@ -287,8 +287,8 @@ table {
 
 .tHeader,
 th {
-    background-color: hsl(0 0% 0% / 0.05);
-    color: #222;
+    background-color: hsla(0, 0%, 0%, 0.328);
+    color: whitesmoke;
     /* display: table-header-group; */
     padding: 8px;
     border: 0.5px solid #443838;
@@ -355,13 +355,24 @@ td {
     color: whitesmoke;
 } */
 
-tr:nth-of-type(even) {
-    background: hsl(0 0% 0% / 0.1);
+.AlbumSongList:nth-of-type(even) {
+    background: hsla(0, 0%, 0%, 0.17);
 }
 
-tr:nth-of-type(odd) {
-    background: hsl(0 0% 0% / 0.25);
+.AlbumSongList:nth-of-type(odd) {
+    background: hsla(0, 0%, 0%, 0.1);
 }
+
+.HomeAlbumList:nth-of-type(1) {
+    background: hsla(0, 0%, 0%, 0.17);
+}
+
+.HomeAlbumList:nth-of-type(3n+1) {
+    background: hsla(0, 0%, 0%, 0.1);
+}
+
+
+
 
 .title {
     background-color: hsl(0 0% 0% / 0.7);
