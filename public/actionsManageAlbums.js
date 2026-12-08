@@ -36,7 +36,9 @@ form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const formData = new FormData(form, submitter);
     const rel = formData.get('released') === null ? 'No' : 'Yes';
-    console.log(`Form Data: ${JSON.stringify(Object.fromEntries(formData.entries()))}`);
+    const relDate = document.getElementById('Mng-album-dateReleased');
+
+    if (!valReleaseDate(formData, relDate)) { return; }
 
     const response = await fetch('/album', {
         method: 'POST',
@@ -45,9 +47,9 @@ form.addEventListener('submit', async (e) => {
     });
     const result = await response.json();
 
-    form.reset();
-    ActionMsg('Album Added!');
+    cleartheForm();
     listAlbums();
+    ActionMsg('Album Added!');
 });
 
 async function loadAlbum(id) {
@@ -77,6 +79,9 @@ saveAlbum.addEventListener('click', async (e) => {
     const formData = new FormData(form, submitter);
     const id = formData.get('id');
     const rel = formData.get('released') === null ? 'No' : 'Yes';
+    const relDate = document.getElementById('Mng-album-dateReleased');
+
+    if (!valReleaseDate(formData, relDate)) { return; }
 
     await fetch(`/albums/${id}`, {
         method: 'PATCH',
@@ -84,9 +89,9 @@ saveAlbum.addEventListener('click', async (e) => {
         body: JSON.stringify({ name: formData.get('name'), released: rel, dateReleased: formData.get('dateReleased'), description: formData.get('description') })
     });
 
-    ActionMsg('Album updated!');
     cleartheForm();
     listAlbums();
+    ActionMsg('Album updated!');
 });
 
 // Delete a product         
@@ -120,9 +125,9 @@ function deleteAlbum() {
 
         modal.close();
 
-        ActionMsg('Album & Songs Deleted!');
         cleartheForm();
         listAlbums();
+        ActionMsg('Album & Songs Deleted!');
     });
 }
 
@@ -133,6 +138,27 @@ function clearTable(tableBody) {
             tableBody.removeChild(row);
         });
     }
+}
+
+function valReleaseDate(formData, relDate) {
+
+    const rel = formData.get('released') === null ? 'No' : 'Yes';
+
+    if (rel === "No") {
+        if (formData.get('dateReleased') !== '') {
+            relDate.value = '';
+            ActionMsg('Album needs to be Released inorder to enter a Release Date');
+            return false;
+        } else {
+            return true;
+        }
+    } else if (rel === "Yes") {
+        if (formData.get('dateReleased') === '') {
+            ActionMsg('Album needs a Release Date');
+            return false;
+        }
+    }
+    return true;
 }
 
 function toSeconds(timeStr) {

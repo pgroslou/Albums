@@ -27,9 +27,10 @@ form.addEventListener('submit', async (e) => {
     });
     const result = await response.json();
 
-    form.reset();
-    ActionMsg('Song Added!');
+    // form.reset();
+    cleartheForm();
     listSongs();
+    ActionMsg('Song Added!');
 });
 
 async function loadSong(id) {
@@ -72,9 +73,9 @@ saveSong.addEventListener('click', async (e) => {
         body: JSON.stringify({ AlbumId: formData.get('AlbumId'), AlbumOrder: formData.get('AlbumOrder'), SongName: formData.get('SongName'), RunTime: formData.get('RunTime'), Singer: formData.get('Singer'), Leveled: formData.get('Leveled'), Ready: formData.get('Ready'), VolAdjustment: formData.get('VolAdjustment'), description: formData.get('description') })
     });
 
-    ActionMsg('Song updated!');
     cleartheForm();
     listSongs();
+    ActionMsg('Song updated!');
 });
 
 // Delete a Song         
@@ -107,9 +108,9 @@ function deleteSong() {
 
         modal.close();
 
-        ActionMsg('Song Deleted!');
         cleartheForm();
         listSongs();
+        ActionMsg('Song Deleted!');
 
 
     });
