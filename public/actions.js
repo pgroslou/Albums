@@ -60,12 +60,14 @@ async function loadSongs(id, albumName) {
         td = clone.querySelectorAll("td");
         td[0].textContent = result.data[x].AlbumOrder;
         td[1].textContent = result.data[x].SongName;
-        td[2].textContent = result.data[x].RunTime.replace('0:0', ''); // Remove leading "0:0" if present
+        clone.querySelector('#audioPlayer').setAttribute('src', `./audio/${result.data[x].SongName.trim()}.mp3`);
+
+        td[3].textContent = result.data[x].RunTime.replace('0:0', ''); // Remove leading "0:0" if present
 
         tbodySong.appendChild(clone);
     }
     const summaryRow = document.createElement("tr");
-    summaryRow.innerHTML = `<td></td><td style="text-align: right;">Total:  </td><td>${toTimeString(songs.reduce((total, song) => total + toSeconds(song.RunTime), 0))}</td>`;
+    summaryRow.innerHTML = `<td></td><td></td><td style="text-align: right;">Total:  </td><td>${toTimeString(songs.reduce((total, song) => total + toSeconds(song.RunTime), 0))}</td>`;
     tbodySong.appendChild(summaryRow);
 }
 
