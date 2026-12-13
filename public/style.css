@@ -44,34 +44,36 @@ dialog::backdrop {
 
 label {
     padding: 8px;
-    margin: 0px 0px 10px 10px;
+    margin: 0px 0px 10px 5px;
     font-weight: bold;
     color: #222;
+    text-align: center;
 }
 
 input,
 textarea {
-    margin: 0px 0px 10px 10px;
+    margin: 0px 0px 0px 5px;
     padding: 8px;
     font-size: 1rem;
     font-family: sans-serif;
     border-radius: 6px;
-    width: 40ch;
+    width: 20ch;
 }
 
 #Mng-song-id,
 #Mng-song-albumOrder,
 #Mng-song-volAdj,
-#Mng-album-id {
-    width: 18ch;
-    margin: 0px 0px 10px 10px;
+#Mng-album-id,
+#Mng-song-runtime {
+    width: 7ch;
+    margin: 0px 0px 10px 5px;
 }
 
 select {
     width: fit-content;
     padding: 8px;
     border-radius: 6px;
-    margin: 0px 0px 10px 10px;
+    margin: 0px 0px 10px 5px;
     font-size: 1rem;
 }
 
@@ -86,9 +88,13 @@ select {
 #Mng-song-leveled,
 #Mng-song-ready,
 #Mng-album-released {
-    width: fit-content;
-    margin: 0px 0px 10px 0px;
+    width: 5ch;
+    margin: 0px 0px 5px 0px;
     text-align: left;
+}
+
+.formButtons {
+    text-align: center;
 }
 
 .modal {
@@ -165,7 +171,7 @@ form {
 .action-btn,
 .Mng-buttons {
     padding: 8px;
-    margin: 0px 0px 10px 10px;
+    margin: 0px 0px 0px 10px;
     cursor: pointer;
     background: #222;
     color: white;
@@ -271,7 +277,6 @@ table {
 th {
     background-color: hsla(0, 0%, 0%, 0.328);
     color: whitesmoke;
-    /* display: table-header-group; */
     padding: 8px;
     border: 0.5px solid #443838;
     border-style: none none solid none;
@@ -288,6 +293,14 @@ td {
     text-align: left;
     vertical-align: top;
 }
+
+/* #Mng-song-leveled,
+#Mng-song-ready,
+#Mng-album-released {
+    width: 5ch;
+    margin: 0px 0px 5px 0px;
+    text-align: left;
+} */
 
 .over {
     background-color: lightblue;
