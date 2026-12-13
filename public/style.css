@@ -42,22 +42,28 @@ dialog::backdrop {
     background: rgba(90, 84, 84, 0.325);
 }
 
-label {
-    padding: 8px;
-    margin: 0px 0px 10px 5px;
-    font-weight: bold;
-    color: #222;
-    text-align: center;
-}
 
 input,
 textarea {
-    margin: 0px 0px 0px 5px;
+    margin: 0px 0px 5px 5px;
     padding: 8px;
     font-size: 1rem;
     font-family: sans-serif;
     border-radius: 6px;
     width: 20ch;
+}
+
+label {
+    padding: 8px;
+    margin-top: 10px;
+    margin-left: 5px;
+    font-weight: bold;
+    color: #222;
+    text-align: center;
+}
+
+#Mng-album-name {
+    width: 30ch;
 }
 
 #Mng-song-id,
@@ -89,7 +95,7 @@ select {
 #Mng-song-ready,
 #Mng-album-released {
     width: 5ch;
-    margin: 0px 0px 5px 0px;
+    margin: 10px 0px 10px 0px;
     text-align: left;
 }
 
