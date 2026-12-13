@@ -15,7 +15,7 @@
     <br><br>
     <div id="Mng-album-form-container" class="container">
         <div>
-            <p>Use this form to Add or Update the songs in the list below.</p>
+            <p>Use this form to Add / Update or Delete the songs in the list below.</p>
             <form id="Mng-song-form">
                 <label for="Mng-song-id">ID:</label><br>
                 <input type="text" id="Mng-song-id" placeholder="ID" name="id"/><br>
@@ -67,15 +67,14 @@
         <select id="AlbumFilter" name="AlbumId" required>
                 <option value="">All Albums</option>
                 <!-- Album options will be populated by JavaScript -->
-        </select>
-    </div>  
-    <br>
+        </select>        
+    </div>      
     <span id="ActionMsg"></span>    
     <table id="MngSongs">
         <caption>Manage Songs</caption>   
         <thead class="tHeader">            
             <tr>
-                <th>ID</th>
+                <th>ID</th>                
                 <th>Song Name</th>
                 <th>Album Order</th>                
                 <th>Runtime</th>
@@ -94,17 +93,16 @@
         <tr>
             <th scope="row"></th>
         </tr>
-        <tr class="AlbumSongList">            
-            <td></td>
-            <td><a href="#body"></a></td>
-            <td></td>
-            <td></td>
+        <tr class="AlbumSongList draggable-item" draggable="true">                
+            <td></td>            
+            <td><i class="ph-bold ph-dots-six-vertical"></i><a href="#body"></a></td>
             <td></td>
             <td></td>
             <td></td>
             <td></td>
             <td></td>
-            <!-- <td></td> -->
+            <td></td>
+            <td></td>            
         </tr>
     </template>
     <template id="Mng-song-form-option">

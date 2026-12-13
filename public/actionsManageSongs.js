@@ -9,8 +9,14 @@ const submitter = document.querySelector("#Mng-song-form-submit");
 const saveSong = document.querySelector("#Mng-song-form-update");
 
 let clone;
+let tr;
 let td;
 let filter = 'All Albums';
+let SourceRow;
+let totalNumSongs = 0;
+
+// let token = localStorage.getItem('token');
+// console.log(`Login Token: ${token}`);
 
 // Add Songs to the table
 form.addEventListener('submit', async (e) => {
@@ -54,7 +60,6 @@ async function loadSong(id) {
     document.getElementById("Mng-album-form-picture").src = `images/${albumName}.jpg`;
 
     // console.log(albumSelect.options[albumSelect.selectedIndex].textContent);
-
 
     topOfPage();
 }
@@ -104,25 +109,22 @@ function deleteSong() {
     });
 
     btnYes.addEventListener('click', () => {
-        fetch(`/songs/${id}`, { method: 'DELETE' });
+        fetch(`/song/${id}`, { method: 'DELETE' });
 
         modal.close();
 
         cleartheForm();
         listSongs();
         ActionMsg('Song Deleted!');
-
-
     });
 }
 
+// List Songs in Table
 async function listSongs() {
 
     clearTable(tbodySongs);
 
     const url = '/songs';
-    let songs;
-    let albumOrder;
     let tmpAlbumName = '';
 
     const response = await fetch(url);
@@ -134,39 +136,127 @@ async function listSongs() {
         songs = result.data;
     }
 
-    for (let x = 0; x < songs.length; x++) {
+    totalNumSongs = result.data.length;
 
+    songs.forEach(song => {
         clone = document.importNode(songTemplate.content, true);
+        tr = clone.querySelector('.AlbumSongList');
         td = clone.querySelectorAll("td");
         th = clone.querySelectorAll("th");
 
-        if (tmpAlbumName !== songs[x].name) {
-            th[0].textContent = songs[x].name;
-            th[0].setAttribute("colspan", "9");
+        if (tmpAlbumName !== song.name) {
+            th[0].textContent = song.name;
+            th[0].setAttribute("colspan", "10");
         } else {
             th[0].style.display = 'none';
         }
 
-        td[0].textContent = songs[x].id;
-
+        td[0].textContent = song.id;
         let link = clone.querySelector("a");
-        link.textContent = songs[x].SongName;
-        link.setAttribute("onclick", `loadSong(${songs[x].id})`);
-        td[2].textContent = songs[x].AlbumOrder;
-        td[3].textContent = songs[x].RunTime.replace('0:0', ''); // Remove leading "0:0" if present        
-        td[4].textContent = songs[x].Singer;
-        td[5].textContent = songs[x].Leveled === 1 ? 'Yes' : 'No';
-        td[6].textContent = songs[x].Ready === 1 ? 'Yes' : 'No';
-        td[7].textContent = songs[x].VolAdjustment;
-        td[8].textContent = songs[x].description;
+        link.textContent = song.SongName;
+        link.setAttribute("onclick", `loadSong(${song.id})`);
+        td[2].textContent = song.AlbumOrder;
+        td[3].textContent = song.RunTime.replace('0:0', ''); // Remove leading "0:0" if present        
+        td[4].textContent = song.Singer;
+        td[5].textContent = song.Leveled === 1 ? 'Yes' : 'No';
+        td[6].textContent = song.Ready === 1 ? 'Yes' : 'No';
+        td[7].textContent = song.VolAdjustment;
+        td[8].textContent = song.description;
         tbodySongs.appendChild(clone);
 
-        tmpAlbumName = songs[x].name;
-    }
+        tmpAlbumName = song.name;
+
+    });
+
     const summaryRow = document.createElement("tr");
     summaryRow.innerHTML = `<td></td><td style="text-align: right;">Totals:</td><td style="text-align: left;">${songs.length} Songs</td><td>${toTimeString(songs.reduce((total, song) => total + toSeconds(song.RunTime), 0))} h:m:s</td>`;
     tbodySongs.appendChild(summaryRow);
+
+    addEventListeners();
+    ActionMsg('');
 }
+
+//*** Drag & Drop Start - Song Reorder
+function dragStart() {
+    // console.log('Drag Start', this.textContent);
+    SourceRow = this;
+}
+
+function dragEnter() {
+    this.classList.add('over');
+    // console.log('Drag Enter');
+}
+
+function dragOver(e) {
+    e.preventDefault();
+    // console.log('Drag Over');
+}
+
+function dragLeave() {
+    this.classList.remove('over');
+    // console.log('Drag Leave');
+}
+
+function dragDrop() {
+    // console.log('Drag Drop');
+
+    tbodySongs.insertBefore(SourceRow, this);
+    SaveOrder();
+
+    this.classList.remove('over');
+
+    // console.log(SourceRow.children[1].textContent);
+    SourceRow = null;
+}
+
+function addEventListeners() {
+    const draggables = document.querySelectorAll('.draggable-item');
+
+    draggables.forEach(draggable => {
+        draggable.addEventListener('drop', dragDrop);
+        draggable.addEventListener('dragstart', dragStart);
+        draggable.addEventListener('dragenter', dragEnter);
+        draggable.addEventListener('dragover', dragOver);
+        draggable.addEventListener('dragleave', dragLeave);
+    });
+}
+
+function SaveOrder() {
+
+    const rows = document.querySelectorAll('.draggable-item');
+
+    if (totalNumSongs === rows.length) {
+        ActionMsg(`Can't Drag n Drop when all songs are listed! Use Filter.`);
+        return;
+    }
+
+    let albumOrder;
+    let songID;
+    let x = 1;
+
+    rows.forEach(row => {
+        // const cells = Array.from(row.children);
+        const cells = row.children;
+        songID = cells[0].textContent;
+        updateAlbumOrder(x, songID);
+        x++;
+    });
+
+    listSongs();
+    ActionMsg('Song order updated!');
+}
+
+async function updateAlbumOrder(albumOrder, songID) {
+
+    let url = `/albumorder/${songID}`;
+
+    await fetch(url, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ AlbumOrder: albumOrder })
+    });
+}
+//*** DnD Over
 
 async function addAlbumsToSelect() {
 

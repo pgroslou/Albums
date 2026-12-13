@@ -8,7 +8,7 @@ const net = require('net');
 // const bcrypt = require('bcrypt');
 
 const app = express();
-const PORT = 3000;
+const PORT = 5000;
 
 app.use(express.json());
 app.use(express.static('public')); // Serves your HTML UI
@@ -127,12 +127,22 @@ app.patch('/patchsong/:id', (req, res) => {
   const { AlbumId, AlbumOrder, SongName, RunTime, Singer, Leveled, Ready, VolAdjustment, description } = req.body;
   const sql = `UPDATE Songs SET AlbumId=?, AlbumOrder=?, SongName=?, RunTime=?, Singer=?, Leveled=?, Ready=?, VolAdjustment=?, description=? WHERE id=${id}`;
 
-
   db.run(sql, [AlbumId, AlbumOrder, SongName, RunTime, Singer, Leveled, Ready, VolAdjustment, description], function (err) {
     if (err) return res.status(500).json({ error: err.message });
     res.status(200).json({ id: this.lastID, AlbumId, AlbumOrder, SongName, RunTime, Singer, Leveled, Ready, VolAdjustment, description });
   });
+});
 
+// PATCH: Update Song AlbumOrder
+app.patch('/albumorder/:id', (req, res) => {
+  const { id } = req.params;
+  const { AlbumOrder } = req.body;
+  const sql = `UPDATE Songs SET AlbumOrder=? WHERE id=${id}`;
+
+  db.run(sql, [AlbumOrder], function (err) {
+    if (err) return res.status(500).json({ error: err.message });
+    res.status(200).json({ id: this.lastID, AlbumOrder });
+  });
 });
 
 app.get('/getsong/:id', (req, res) => {
@@ -156,7 +166,7 @@ app.delete('/albums/:id', (req, res) => {
 });
 
 // DELETE: Remove a Song by ID
-app.delete('/songs/:id', (req, res) => {
+app.delete('/song/:id', (req, res) => {
   const sql = 'DELETE FROM Songs WHERE id = ?';
 
   db.run(sql, req.params.id, function (err) {

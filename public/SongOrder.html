@@ -47,7 +47,7 @@
 <script>
 
   const songTemplate = document.querySelector("#SongOrderTemplate");
-  const SongList = document.querySelector("#SongList");
+  const tBodySongList = document.querySelector("#SongList");
   let SourceRow;
   
 
@@ -64,7 +64,7 @@
   function listSongs() {
 
     songs.forEach((song, index) => {
-      console.log(song.order, song.name, index + 1);
+      // console.log(song.order, song.name, index + 1);
 
       // song.order = index + 1;
       clone = document.importNode(songTemplate.content, true);
@@ -102,8 +102,8 @@
   function dragDrop(){  
     // console.log('Drag Drop');
 
-    SongList.insertBefore(SourceRow, this);
-    reOrderList();
+    tBodySongList.insertBefore(SourceRow, this);
+    // reOrderList();
 
     this.classList.remove('over');  
 
@@ -118,7 +118,7 @@
     Array.from(SongList.children).forEach(row => {
 
       Array.from(row.children)[3].textContent = idx; 
-      console.log(row.children[2].textContent);
+      // console.log(row.children[2].textContent);
       idx++;
 
     });
@@ -128,7 +128,7 @@
 
   function addEventListeners() {
     const draggables = document.querySelectorAll('.draggable-item');
-    console.log(draggables);
+    // console.log(draggables);
 
     draggables.forEach(draggable => {
       draggable.addEventListener('drop', dragDrop);
@@ -137,8 +137,6 @@
       draggable.addEventListener('dragover', dragOver);
       draggable.addEventListener('dragleave', dragLeave);
     });
-
-
   }
 
 

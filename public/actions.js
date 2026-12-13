@@ -11,6 +11,12 @@ let img;
 // let link;
 // let numSongs = 0;
 
+// let token = '';
+
+// localStorage.setItem('token', '1');
+// token = localStorage.getItem('token');
+// console.log(`Login Token: ${token}`);
+
 async function loadAlbums() {
     url = '/albums';
     const response = await fetch(url);

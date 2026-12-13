@@ -1,5 +1,4 @@
 body {
-    /* background-color: darkgrey; */
     background-color: darkgrey;
     color: whitesmoke;
     font-family: sans-serif;
@@ -11,6 +10,10 @@ img {
     max-width: 100%;
     width: 200px;
     height: auto;
+}
+
+audio {
+    display: block;
 }
 
 #myChart {
@@ -40,16 +43,18 @@ dialog::backdrop {
 }
 
 label {
-    /* margin: 1em; */
     padding: 8px;
+    margin: 0px 0px 10px 10px;
     font-weight: bold;
     color: #222;
 }
 
-input {
-    margin: 0px 0px 10px 0px;
+input,
+textarea {
+    margin: 0px 0px 10px 10px;
     padding: 8px;
     font-size: 1rem;
+    font-family: sans-serif;
     border-radius: 6px;
     width: 40ch;
 }
@@ -59,15 +64,24 @@ input {
 #Mng-song-volAdj,
 #Mng-album-id {
     width: 18ch;
-    margin: 0px 0px 10px 0px;
+    margin: 0px 0px 10px 10px;
 }
 
 select {
     width: fit-content;
     padding: 8px;
-    margin: 0px 0px 10px 0px;
+    border-radius: 6px;
+    margin: 0px 0px 10px 10px;
     font-size: 1rem;
 }
+
+/* textarea {
+    padding: 8px;
+    font-size: 1rem;
+    font-family: sans-serif;
+    border-radius: 6px;
+    width: 40ch;
+} */
 
 #Mng-song-leveled,
 #Mng-song-ready,
@@ -102,31 +116,6 @@ form {
 .formDiv_off {
     /* gap: 5px;  */
     display: none;
-}
-
-.RO-Form {
-    gap: 8px;
-    display: grid;
-    grid-template-columns: 1fr;
-    /* border: #fff solid; */
-
-    /* margin: 5px; */
-}
-
-.RO-Form_off {
-    display: none;
-}
-
-.RO-Label {
-    font-weight: bold;
-    color: #222;
-}
-
-.RO-Field {
-    display: block;
-    /* background-color: #968181; */
-    padding: 0px 10px 0px 10px;
-    /* width: 100%;     */
 }
 
 .container {
@@ -176,19 +165,12 @@ form {
 .action-btn,
 .Mng-buttons {
     padding: 8px;
+    margin: 0px 0px 10px 10px;
     cursor: pointer;
     background: #222;
     color: white;
     border: none;
     border-radius: 4px;
-}
-
-textarea {
-    padding: 8px;
-    font-size: 1rem;
-    font-family: sans-serif;
-    border-radius: 6px;
-    width: 40ch;
 }
 
 legend {
@@ -307,6 +289,14 @@ td {
     vertical-align: top;
 }
 
+.over {
+    background-color: lightblue;
+}
+
+i {
+    margin: 5px;
+}
+
 .hide-cell {
     display: none;
 }
@@ -355,13 +345,13 @@ td {
     color: whitesmoke;
 } */
 
-.AlbumSongList:nth-of-type(even) {
+/* .AlbumSongList:nth-of-type(even) {
     background: hsla(0, 0%, 0%, 0.17);
 }
 
 .AlbumSongList:nth-of-type(odd) {
     background: hsla(0, 0%, 0%, 0.1);
-}
+} */
 
 .HomeAlbumList:nth-of-type(1) {
     background: hsla(0, 0%, 0%, 0.17);
@@ -370,9 +360,6 @@ td {
 .HomeAlbumList:nth-of-type(3n+1) {
     background: hsla(0, 0%, 0%, 0.1);
 }
-
-
-
 
 .title {
     background-color: hsl(0 0% 0% / 0.7);
