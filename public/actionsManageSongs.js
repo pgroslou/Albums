@@ -33,7 +33,6 @@ form.addEventListener('submit', async (e) => {
     });
     const result = await response.json();
 
-    // form.reset();
     cleartheForm();
     listSongs();
     ActionMsg('Song Added!');
@@ -53,7 +52,7 @@ async function loadSong(id) {
     document.getElementById('Mng-song-leveled').checked = result.data[0].Leveled === 1 ? true : false;
     document.getElementById('Mng-song-ready').checked = result.data[0].Ready === 1 ? true : false;
     document.getElementById('Mng-song-volAdj').value = result.data[0].VolAdjustment;
-    document.getElementById('Mng-song-description').value = result.data[0].description;
+    // document.getElementById('Mng-song-description').value = result.data[0].description;
 
     const albumSelect = document.getElementById('Mng-song-albumName');
     const albumName = albumSelect.options[albumSelect.selectedIndex].textContent;
@@ -161,7 +160,7 @@ async function listSongs() {
         td[5].textContent = song.Leveled === 1 ? 'Yes' : 'No';
         td[6].textContent = song.Ready === 1 ? 'Yes' : 'No';
         td[7].textContent = song.VolAdjustment;
-        td[8].textContent = song.description;
+        // td[8].textContent = song.description;
         tbodySongs.appendChild(clone);
 
         tmpAlbumName = song.name;
@@ -226,7 +225,7 @@ function SaveOrder() {
     const rows = document.querySelectorAll('.draggable-item');
 
     if (totalNumSongs === rows.length) {
-        ActionMsg(`Can't Drag n Drop when all songs are listed! Use Filter.`);
+        ActionMsg(`Can't Drag n Drop when all songs are listed! Select an Album.`);
         return;
     }
 
@@ -334,7 +333,7 @@ function ActionMsg(msg) {
 function cleartheForm() {
     form.reset();
     ActionMsg('');
-    document.getElementById("Mng-album-form-picture").src = ``;
+    // document.getElementById("Mng-album-form-picture").src = ``;
     // loadProducts('name','','grid', 'ASC');    
 }
 

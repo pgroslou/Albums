@@ -7,17 +7,12 @@ body {
 }
 
 img {
-    max-width: 100%;
     width: 200px;
     height: auto;
 }
 
 audio {
     display: block;
-}
-
-#myChart {
-    background-color: whitesmoke;
 }
 
 html:has(dialog[open]:modal) {
@@ -30,6 +25,7 @@ html:has(dialog[open]:modal) {
 
 a {
     color: #222;
+    /* color: whitesmoke; */
     text-decoration: none;
     font-weight: bold;
 }
@@ -42,36 +38,40 @@ dialog::backdrop {
     background: rgba(90, 84, 84, 0.325);
 }
 
-
 input,
 textarea {
-    margin: 0px 0px 5px 5px;
+    margin: 0px 0px 10px 5px;
     padding: 8px;
     font-size: 1rem;
     font-family: sans-serif;
     border-radius: 6px;
+    /* width: 20ch; */
+}
+
+textarea {
     width: 20ch;
+    height: 4ch;
 }
 
 label {
     padding: 8px;
-    margin-top: 10px;
-    margin-left: 5px;
+    margin: 5px 0px 10px 0px;
     font-weight: bold;
     color: #222;
-    text-align: center;
+    text-align: left;
 }
 
 #Mng-album-name {
     width: 30ch;
 }
 
-#Mng-song-id,
-#Mng-song-albumOrder,
-#Mng-song-volAdj,
-#Mng-album-id,
-#Mng-song-runtime {
+.ShortField {
     width: 7ch;
+    margin: 0px 0px 10px 5px;
+}
+
+.LongField {
+    width: 20ch;
     margin: 0px 0px 10px 5px;
 }
 
@@ -83,19 +83,9 @@ select {
     font-size: 1rem;
 }
 
-/* textarea {
-    padding: 8px;
-    font-size: 1rem;
-    font-family: sans-serif;
-    border-radius: 6px;
-    width: 40ch;
-} */
-
-#Mng-song-leveled,
-#Mng-song-ready,
-#Mng-album-released {
+input[type="checkbox"] {
     width: 5ch;
-    margin: 10px 0px 10px 0px;
+    margin: 8px 0px 10px 0px;
     text-align: left;
 }
 
@@ -121,14 +111,14 @@ form {
     gap: 5px;
 }
 
-.formDiv {
+/* .formDiv {
     display: contents;
 }
 
 .formDiv_off {
-    /* gap: 5px;  */
+    gap: 5px;
     display: none;
-}
+} */
 
 .container {
     display: grid;
@@ -167,11 +157,10 @@ form {
     align-items: start;
 }
 
-.uploadfiletype {
-    /* padding: 8px; */
+/* .uploadfiletype {    
     font-weight: normal;
     color: #222;
-}
+} */
 
 .formAction,
 .action-btn,
@@ -185,18 +174,17 @@ form {
     border-radius: 4px;
 }
 
-legend {
+/* legend {
     font-weight: bold;
     color: #222;
-}
+} */
 
-.action-btn {
+/* .action-btn {
     width: 55px;
     padding: 4px 8px;
-}
+} */
 
 .formAction:hover,
-.action-btn:hover,
 .Mng-buttons:hover {
     background: #bc2434;
 }
@@ -254,7 +242,7 @@ legend {
     }
 }
 
-.icons {
+/* .icons {
     padding: 8px;
     font-size: 20px;
     color: black;
@@ -264,15 +252,15 @@ legend {
 
 .icons-hidden {
     display: none;
-}
+} */
 
-.loginBtn-hidden {
+/* .loginBtn-hidden {
     display: none;
 }
 
 .fileUpload-hidden {
     display: none;
-}
+} */
 
 table {
     border-collapse: collapse;
@@ -284,7 +272,8 @@ th {
     background-color: hsla(0, 0%, 0%, 0.328);
     color: whitesmoke;
     padding: 8px;
-    border: 0.5px solid #443838;
+    /* border: 0.5px solid #443838; */
+    border: 0.5px solid #777;
     border-style: none none solid none;
     font-size: 1rem;
     text-align: left;
@@ -293,20 +282,14 @@ th {
 
 td {
     border: 0.5px solid #443838;
+    /* border: 0.5px solid #aaa; */
     border-style: solid none solid none;
+    /* background: #ccc; */
     padding: 10px;
     font-size: 1rem;
     text-align: left;
     vertical-align: top;
 }
-
-/* #Mng-song-leveled,
-#Mng-song-ready,
-#Mng-album-released {
-    width: 5ch;
-    margin: 0px 0px 5px 0px;
-    text-align: left;
-} */
 
 .over {
     background-color: lightblue;
@@ -320,14 +303,14 @@ i {
     display: none;
 }
 
-.tblTitle {
+/* .tblTitle {
     font-size: 1.2rem;
     font-weight: bold;
 }
 
 .tblTitle:hover {
     cursor: pointer;
-}
+} */
 
 @media (max-width: 1000px) {
     th {
@@ -373,11 +356,13 @@ i {
 } */
 
 .HomeAlbumList:nth-of-type(1) {
-    background: hsla(0, 0%, 0%, 0.17);
+    /* background: hsla(0, 0%, 0%, 0.17); */
+    background: #777;
 }
 
 .HomeAlbumList:nth-of-type(3n+1) {
-    background: hsla(0, 0%, 0%, 0.1);
+    /* background: hsla(0, 0%, 0%, 0.1); */
+    background: #777;
 }
 
 .title {

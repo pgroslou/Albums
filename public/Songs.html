@@ -70,13 +70,14 @@
                 <option value="">All Albums</option>                
         </select>        
     </div>       -->
+    <br>
     <span id="ActionMsg"></span>  
     <p>Use this form to Add / Update or Delete the songs in the list below.</p>
     <form id="Mng-song-form">
         <table>
             <tr class="AlbumSongList drag  gable-item" draggable="true">                
                 <td>
-                    <input type="text" id="Mng-song-id" placeholder="ID" name="id"/>
+                    <input type="text" class="ShortField" id="Mng-song-id" placeholder="ID" name="id"/>
                 </td>                        
                 <td>
                     <select id="Mng-song-albumName" name="AlbumId" required>
@@ -85,16 +86,16 @@
                     </select>
                 </td>
                 <td>
-                    <input type="number" id="Mng-song-albumOrder" placeholder="Order" name="AlbumOrder" required />
+                    <input type="number" class="ShortField" id="Mng-song-albumOrder" placeholder="Order" name="AlbumOrder" required />
                 </td>
                 <td>
-                    <input type="text" id="Mng-song-name" placeholder="Song Name" name="SongName" required />
+                    <input type="text" class="LongField" id="Mng-song-name" placeholder="Song Name" name="SongName" required />
                 </td>
                 <td>
-                    <input type="text" id="Mng-song-runtime" placeholder="0:00:00" name="RunTime"/>
+                    <input type="text" class="ShortField" id="Mng-song-runtime" placeholder="0:00:00" name="RunTime"/>
                 </td>
                 <td>
-                    <input type="text" id="Mng-song-singer" placeholder="Singer" name="Singer"/>                
+                    <input type="text" class="LongField" id="Mng-song-singer" placeholder="Singer" name="Singer"/>                
                 </td>
                 <td>
                     <label for="Mng-song-leveled">Leveled:</label><br>
@@ -105,11 +106,11 @@
                     <input type="checkbox" id="Mng-song-ready" name="Ready" value="1"/>
                 </td>
                 <td>
-                    <input type="text" id="Mng-song-volAdj" name="VolAdjustment" placeholder="Vol Adj"/>
+                    <input type="text" class="ShortField" id="Mng-song-volAdj" name="VolAdjustment" placeholder="Vol Adj"/>
                 </td>            
-                <td>
+                <!-- <td>
                     <textarea id="Mng-song-description" placeholder="Description" name="description"></textarea>
-                </td>
+                </td> -->
             </tr>
             <tr>
                 <td colspan="10" class="formButtons">
@@ -134,7 +135,7 @@
                 <th>Leveled</th>
                 <th>Ready</th>
                 <th>Vol Adj</th>
-                <th>Description</th>
+                <!-- <th>Description</th> -->
             </tr>  
         </thead>
         <tbody id="Mng-song-tbody">
@@ -154,7 +155,7 @@
             <td></td>
             <td></td>
             <td></td>
-            <td></td>            
+            <!-- <td></td>             -->
         </tr>
     </template>
     <template id="Mng-song-form-option">
