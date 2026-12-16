@@ -24,8 +24,8 @@ html:has(dialog[open]:modal) {
 }
 
 a {
-    color: #222;
     /* color: whitesmoke; */
+    color: #222;
     text-decoration: none;
     font-weight: bold;
 }
@@ -48,10 +48,10 @@ textarea {
     /* width: 20ch; */
 }
 
-textarea {
-    width: 20ch;
-    height: 4ch;
-}
+/* textarea {
+    width: 30ch;
+    height: 6ch;
+} */
 
 label {
     padding: 8px;
@@ -111,20 +111,11 @@ form {
     gap: 5px;
 }
 
-/* .formDiv {
-    display: contents;
-}
-
-.formDiv_off {
-    gap: 5px;
-    display: none;
-} */
-
 .container {
     display: grid;
     grid-template-columns: 1fr 1fr;
     background-color: rgb(144, 144, 144);
-    border: 1px solid;
+    border: 1px solid #333;
     padding: 5px;
 }
 
@@ -173,16 +164,6 @@ form {
     border: none;
     border-radius: 4px;
 }
-
-/* legend {
-    font-weight: bold;
-    color: #222;
-} */
-
-/* .action-btn {
-    width: 55px;
-    padding: 4px 8px;
-} */
 
 .formAction:hover,
 .Mng-buttons:hover {

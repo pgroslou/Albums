@@ -24,19 +24,23 @@ async function loadAlbums() {
 
     clearTable(tbodyAlbum);
 
-    for (let i = 0; i < result.data.length; i++) {
+    let RelAlbums = result.data.filter(album => album.released === 'Yes');
+
+    for (let i = 0; i < RelAlbums.length; i++) {
+
+        let dateRel = RelAlbums[i].dateReleased;
 
         clone = document.importNode(albumTemplate.content, true);
         td = clone.querySelectorAll("td");
         link = clone.querySelector("a");
-        link.textContent = result.data[i].name;
-        link.setAttribute("onclick", `loadSongs(${result.data[i].id}, '${result.data[i].name}')`);
+        link.textContent = RelAlbums[i].name;
+        link.setAttribute("onclick", `loadSongs(${RelAlbums[i].id}, '${RelAlbums[i].name}')`);
         img = td[1].querySelector("img");
-        img.src = `images/${result.data[i].name}.jpg`; // Assuming the image filename is based on the album name
+        img.src = `images/${RelAlbums[i].name}.jpg`; // Assuming the image filename is based on the album name
         img.classList.add("fit-picture");
-        img.setAttribute("onclick", `loadSongs(${result.data[i].id}, '${result.data[i].name}')`);
-        td[2].textContent = `${result.data[i].dateReleased} | ${await numSongs(result.data[i].id)} Songs | ${toTimeString(await totalRunTime(result.data[i].id)).split(':')[0]} mins`;
-        td[3].textContent = result.data[i].description;
+        img.setAttribute("onclick", `loadSongs(${RelAlbums[i].id}, '${RelAlbums[i].name}')`);
+        td[2].textContent = `${dateRel} | ${await numSongs(RelAlbums[i].id)} Songs | ${toTimeString(await totalRunTime(RelAlbums[i].id)).split(':')[0]} mins`;
+        td[3].textContent = RelAlbums[i].description;
 
         tbodyAlbum.appendChild(clone);
     }
@@ -62,19 +66,61 @@ async function loadSongs(id, albumName) {
 
     for (let x = 0; x < songs.length; x++) {
 
+        let song = songs[x].SongName;
         clone = document.importNode(songTemplate.content, true);
         td = clone.querySelectorAll("td");
-        td[0].textContent = result.data[x].AlbumOrder;
-        td[1].textContent = result.data[x].SongName;
-        clone.querySelector('#audioPlayer').setAttribute('src', `./audio/${result.data[x].SongName.trim()}.mp3`);
+        td[0].textContent = songs[x].AlbumOrder;
+        td[1].textContent = song;
+        td[2].innerHTML = `
+                <i data-playing="false" role="switch" class="ph-fill ph-play" id="btnPlayPause${x}" onclick="playSong('#audio${x}', '#btnPlayPause${x}')"></i>
+                <i class="ph-fill ph-stop" id="btnStop${x}" onclick="stopSong('#audio${x}', '#btnPlayPause${x}')"></i>
+                <audio id="audio${x}" src="./audio/${song}.mp3"></audio>`;
 
-        td[3].textContent = result.data[x].RunTime.replace('0:0', ''); // Remove leading "0:0" if present
+        td[3].textContent = songs[x].RunTime.replace('0:0', ''); // Remove leading "0:0" if present
 
         tbodySong.appendChild(clone);
     }
     const summaryRow = document.createElement("tr");
     summaryRow.innerHTML = `<td></td><td></td><td style="text-align: right;">Total:  </td><td>${toTimeString(songs.reduce((total, song) => total + toSeconds(song.RunTime), 0))}</td>`;
     tbodySong.appendChild(summaryRow);
+}
+
+function playSong(audio, playBtn) {
+
+    const audioContext = new AudioContext();
+    const audioElement = document.querySelector(audio);
+    const playButton = document.querySelector(playBtn);
+
+    // Check if context is in suspended state (autoplay policy)
+    if (audioContext.state === "suspended") {
+        audioContext.resume();
+    }
+
+    // Play or pause track depending on state
+    if (playButton.dataset.playing === "false") {
+        audioElement.play();
+        playButton.dataset.playing = "true";
+        playButton.classList.replace('ph-play', 'ph-pause');
+
+    } else if (playButton.dataset.playing === "true") {
+        audioElement.pause();
+        playButton.dataset.playing = "false";
+        playButton.classList.replace('ph-pause', 'ph-play');
+    }
+}
+
+function stopSong(audio, playBtn) {
+
+    const audioElement = document.querySelector(audio);
+    const playButton = document.querySelector(playBtn);
+
+    if (playButton.dataset.playing === "true") {
+        audioElement.pause();
+        audioElement.currentTime = 0;
+
+        playButton.dataset.playing = "false";
+        playButton.classList.replace('ph-pause', 'ph-play');
+    }
 }
 
 async function numSongs(id) {

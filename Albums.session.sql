@@ -1,3 +1,3 @@
 SELECT *
-FROM Songs
-ORDER BY AlbumOrder;
+FROM Albums
+WHERE released = 'Yes';

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2"></script>
+    <title>Play Songs</title>
+</head>
+<body>
+    <h1>Play Songs</h1>
+    <br>
+    <table>
+        <tbody>            
+            
+        </tbody>
+    </table> 
+    <template id="SongTemplate">
+        <tr>
+            <td></td>
+            <td>
+                
+            </td>
+        </tr>
+    </template>  
+    <script>
+
+        const Songs = ['Inspiration','Borrowed Time','Changes', 'Transcend'];       
+
+        const tBody = document.querySelector('tbody');
+        const SongTemplate = document.querySelector('#SongTemplate');
+        
+        function listSongs() {
+            
+            Songs.forEach((song, i) => {
+                
+                clone = document.importNode(SongTemplate.content, true);                    
+                td = clone.querySelectorAll("td");
+                td[0].textContent = song;
+                td[1].innerHTML = `
+                <i data-playing="false" role="switch" class="ph-fill ph-play" id="btnPlayPause${i}" onclick="playSong('#audio${i}', '#btnPlayPause${i}')"></i>
+                <i class="ph-fill ph-stop" id="btnStop${i}" onclick="stopSong('#audio${i}', '#btnPlayPause${i}')"></i>
+                <audio id="audio${i}" src="./audio/${song}.mp3"></audio>`;
+
+                tBody.appendChild(clone);              
+                
+                console.log(song, i);           
+            })
+            
+        }
+        
+        listSongs();
+        
+        function playSong(audio, playBtn) {
+            
+            const audioContext = new AudioContext();
+            const audioElement = document.querySelector(audio);  
+            const playButton = document.querySelector(playBtn);                          
+                        
+            // Check if context is in suspended state (autoplay policy)
+            if (audioContext.state === "suspended") {
+                audioContext.resume();
+            }
+
+            // Play or pause track depending on state
+            if (playButton.dataset.playing === "false") {
+                audioElement.play();
+                playButton.dataset.playing = "true";
+                playButton.classList.replace('ph-play','ph-pause');
+                console.log('playing');
+
+            } else if (playButton.dataset.playing === "true") {
+                audioElement.pause();
+                playButton.dataset.playing = "false";
+                playButton.classList.replace('ph-pause','ph-play');
+                console.log('pausing');
+            }   
+        }
+
+        function stopSong(audio, playBtn) {
+
+            const audioElement = document.querySelector(audio);  
+            const playButton = document.querySelector(playBtn);  
+
+            if (playButton.dataset.playing === "true") {
+                audioElement.pause();    
+                audioElement.currentTime = 0;
+                console.log(audioElement.currentTime);
+    
+                playButton.dataset.playing = "false";
+                playButton.classList.replace('ph-pause','ph-play');
+                console.log('stopping');
+            }
+        }
+
+    </script>
+</body>
+</html>
