@@ -77,12 +77,37 @@ async function loadSongs(id, albumName) {
                 <audio id="audio${x}" src="./audio/${song}.mp3"></audio>`;
 
         td[3].textContent = songs[x].RunTime.replace('0:0', ''); // Remove leading "0:0" if present
+        td[4].innerHTML = `<i id="btnOpenLyrics" class="ph-fill ph-file" onclick="getLyrics(${songs[x].id})"></i>`
 
         tbodySong.appendChild(clone);
     }
     const summaryRow = document.createElement("tr");
     summaryRow.innerHTML = `<td></td><td></td><td style="text-align: right;">Total:  </td><td>${toTimeString(songs.reduce((total, song) => total + toSeconds(song.RunTime), 0))}</td>`;
     tbodySong.appendChild(summaryRow);
+}
+
+async function getLyrics(id) {
+
+    const dlgViewLyrics = document.getElementById('dlgViewLyrics');
+    const btnClose = document.getElementById('btnClose');
+    // const btnSave = document.querySelector('#btnSave');
+    const title = document.getElementById('SongTitle');
+
+    // sid = id;
+
+    dlgViewLyrics.showModal();
+
+    const response = await fetch(`/getsong/${id}`);
+    const result = await response.json();
+
+    const Songlyrics = document.getElementById('description');
+    title.textContent = result.data[0].SongName;
+    Songlyrics.value = result.data[0].description;
+
+    btnClose.addEventListener('click', () => {
+        // lyricsForm.reset();
+        dlgViewLyrics.close();
+    });
 }
 
 function playSong(audio, playBtn) {

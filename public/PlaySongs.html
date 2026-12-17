@@ -20,9 +20,9 @@
         </tbody>
     </table> 
     <br>
-    <textarea cols="40" rows="20" name="lyrics" id="lyrics" placeholder="Enter Lyrics here..."></textarea>
+    <!-- <textarea cols="40" rows="20" name="lyrics" id="lyrics" placeholder="Enter Lyrics here..."></textarea> -->
     <br>
-    <button id="btnSave">Save</button>
+    
     <button id="btnOpenLyrics">View Lyrics</button>
     <template id="SongTemplate">
         <tr>
@@ -30,17 +30,17 @@
             <td></td>
         </tr>
     </template>  
-    <dialog id="dlgViewLyrics">
-        
+    <dialog id="dlgViewLyrics">        
         <h2 id="SongTitle"></h2>
         <br>
-        <textarea readonly cols="50" rows="20" id="SongLyrics"></textarea>
+        <textarea cols="50" rows="20" id="SongLyrics"></textarea>
         <br><br>
+        <button id="btnSave">Save & Close</button>
         <button id="btnClose">Close</button>
     </dialog>
     <script>
         const lyrics = document.querySelector('#lyrics');
-        const btnSave = document.querySelector('#btnSave');
+        
         const btnOpenLyrics = document.querySelector('#btnOpenLyrics');
 
         const Songs = ['Inspiration','Borrowed Time','Changes', 'Transcend'];       
@@ -111,29 +111,33 @@
             }
         }
 
-        btnSave.addEventListener('click', () => {
-            localStorage.setItem('lyrics', lyrics.value);
-        });
+        
 
         btnOpenLyrics.addEventListener('click', () => {
 
             const dlgViewLyrics = document.getElementById('dlgViewLyrics');
             const btnClose = document.getElementById('btnClose');
-            const lyrics = localStorage.getItem('lyrics');
+            const btnSave = document.querySelector('#btnSave');
             const title = document.getElementById('SongTitle');
             const Songlyrics = document.getElementById('SongLyrics');
-
+            
             dlgViewLyrics.showModal();
-
+            
             title.textContent = 'Constant Cloud';
+            const lyrics = localStorage.getItem('lyrics');
             Songlyrics.textContent = lyrics;
 
             btnClose.addEventListener('click', () => {
                 dlgViewLyrics.close();
-            })
+            });
+
+            btnSave.addEventListener('click', () => {
+                localStorage.setItem('lyrics', Songlyrics.value);
+                dlgViewLyrics.close();
+            });
 
 
-        })
+        });
 
 
 

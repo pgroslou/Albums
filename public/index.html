@@ -31,7 +31,8 @@
                         <th></th>                        
                         <th>Song Name</th>
                         <th>Player</th>
-                        <th>Runtime</th>                                                
+                        <th>Runtime</th>  
+                        <th>Lyrics</th>                                              
                     </tr>
                 </thead>
                 <tbody id="song-tbody">
@@ -52,8 +53,7 @@
         </tr>
         <tr>
             <td></td>            
-        </tr>
-       
+        </tr>       
     </template>
     <!-- Create table for Songs -->
     <template id="song-row-template">
@@ -61,7 +61,21 @@
             <td></td>            
             <td></td>
             <td></td>
-            <td></td>            
+            <td></td>  
+            <td></td>          
         </tr>
+    </template>
+    <dialog id="dlgViewLyrics">                
+        <h2 id="SongTitle"></h2>
+        <br>
+        <form id="lyricsForm" method="dialog">
+            <textarea readonly cols="50" rows="20" id="description" name="description"></textarea>
+            <br>
+            <!-- <button type="submit" id="btnSave" class="formAction">Save</button> -->
+            <button type="button" id="btnClose" class="formAction">Close</button>
+        </form>
+        <br><br>
+    </dialog>
+
 </body>
 </html>

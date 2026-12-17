@@ -6,6 +6,7 @@ const albumSelect = document.getElementById('Mng-song-albumName');
 
 const form = document.querySelector("#Mng-song-form");
 const submitter = document.querySelector("#Mng-song-form-submit");
+
 const saveSong = document.querySelector("#Mng-song-form-update");
 
 let clone;
@@ -74,7 +75,7 @@ saveSong.addEventListener('click', async (e) => {
     await fetch(`/patchsong/${id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ AlbumId: formData.get('AlbumId'), AlbumOrder: formData.get('AlbumOrder'), SongName: formData.get('SongName'), RunTime: formData.get('RunTime'), Singer: formData.get('Singer'), Leveled: formData.get('Leveled'), Ready: formData.get('Ready'), VolAdjustment: formData.get('VolAdjustment'), description: formData.get('description') })
+        body: JSON.stringify({ AlbumId: formData.get('AlbumId'), AlbumOrder: formData.get('AlbumOrder'), SongName: formData.get('SongName'), RunTime: formData.get('RunTime'), Singer: formData.get('Singer'), Leveled: formData.get('Leveled'), Ready: formData.get('Ready'), VolAdjustment: formData.get('VolAdjustment') })
     });
 
     cleartheForm();
@@ -160,7 +161,7 @@ async function listSongs() {
         td[5].textContent = song.Leveled === 1 ? 'Yes' : 'No';
         td[6].textContent = song.Ready === 1 ? 'Yes' : 'No';
         td[7].textContent = song.VolAdjustment;
-        // td[8].textContent = song.description;
+        td[8].innerHTML = `<i id="btnOpenLyrics" class="ph-fill ph-file" onclick="getLyrics(${song.id})"></i>`;
         tbodySongs.appendChild(clone);
 
         tmpAlbumName = song.name;
@@ -174,6 +175,49 @@ async function listSongs() {
     addEventListeners();
     ActionMsg('');
 }
+
+let sid = '';
+
+async function getLyrics(id) {
+
+    const dlgViewLyrics = document.getElementById('dlgViewLyrics');
+    const btnClose = document.getElementById('btnClose');
+    const btnSave = document.querySelector('#btnSave');
+    const title = document.getElementById('SongTitle');
+
+    sid = id;
+
+    dlgViewLyrics.showModal();
+
+    const response = await fetch(`/getsong/${id}`);
+    const result = await response.json();
+
+    const Songlyrics = document.getElementById('description');
+    title.textContent = result.data[0].SongName;
+    Songlyrics.value = result.data[0].description;
+
+    btnClose.addEventListener('click', () => {
+        lyricsForm.reset();
+        dlgViewLyrics.close();
+    });
+}
+
+const lyricsForm = document.getElementById('lyricsForm');
+
+lyricsForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = new FormData(lyricsForm, btnSave);
+
+    await fetch(`/songdesc/${sid}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ description: formData.get('description') })
+    });
+
+    lyricsForm.reset();
+    dlgViewLyrics.close();
+    ActionMsg('Lyrics Saved');
+});
 
 //*** Drag & Drop Start - Song Reorder
 function dragStart() {

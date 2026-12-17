@@ -61,10 +61,11 @@
                     <button type="button" class="formAction" id="Mng-song-form-update">Update Song</button>                
                     <button type="button" class="formAction" id="Mng-song-form-clear" onclick="cleartheForm()">Clear Form</button>
                     <button type="button" class="formAction" id="Mng-song-form-delete" onclick="deleteSong()">Delete Song</button>
+                    
                 </td>                
             </tr>
         </table>
-    </form>
+    </form>    
 
     <table id="MngSongs">
         <!-- <caption>Manage Songs</caption>    -->
@@ -78,7 +79,7 @@
                 <th>Leveled</th>
                 <th>Ready</th>
                 <th>Vol Adj</th>
-                <!-- <th>Description</th> -->
+                <th>Lyrics</th>
             </tr>  
         </thead>
         <tbody id="Mng-song-tbody">
@@ -98,7 +99,7 @@
             <td></td>
             <td></td>
             <td></td>
-            <!-- <td></td>             -->
+            <td></td>            
         </tr>
     </template>
     <template id="Mng-song-form-option">
@@ -110,6 +111,17 @@
           <span id="delMsg"></span><br /><br/>
           <button id="btnDelYes" class="formAction">Yes</button>
           <button id="btnDelNo" class="formAction">No</button>
+    </dialog>
+    <dialog id="dlgViewLyrics">                
+        <h2 id="SongTitle"></h2>
+        <br>
+        <form id="lyricsForm" method="dialog">
+            <textarea cols="50" rows="20" id="description" name="description"></textarea>
+            <br>
+            <button type="submit" id="btnSave" class="formAction">Save</button>
+            <button type="button" id="btnClose" class="formAction">Close</button>
+        </form>
+        <br><br>
     </dialog>
 </body>
 </html>

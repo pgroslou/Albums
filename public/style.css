@@ -11,6 +11,10 @@ img {
     height: auto;
 }
 
+#btnOpenLyrics {
+    cursor: pointer;
+}
+
 audio {
     display: block;
 }

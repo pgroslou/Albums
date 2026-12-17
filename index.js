@@ -126,6 +126,7 @@ app.patch('/patchsong/:id', (req, res) => {
   const { id } = req.params;
   const { AlbumId, AlbumOrder, SongName, RunTime, Singer, Leveled, Ready, VolAdjustment, description } = req.body;
   const sql = `UPDATE Songs SET AlbumId=?, AlbumOrder=?, SongName=?, RunTime=?, Singer=?, Leveled=?, Ready=?, VolAdjustment=?, description=? WHERE id=${id}`;
+  console.log(id, SongName);
 
   db.run(sql, [AlbumId, AlbumOrder, SongName, RunTime, Singer, Leveled, Ready, VolAdjustment, description], function (err) {
     if (err) return res.status(500).json({ error: err.message });
@@ -145,6 +146,20 @@ app.patch('/albumorder/:id', (req, res) => {
   });
 });
 
+// PATCH: Update Song Description
+app.patch('/songdesc/:id', (req, res) => {
+  const { id } = req.params;
+  const { description } = req.body;
+  const sql = `UPDATE Songs SET description=? WHERE id=${id}`;
+
+  db.run(sql, [description], function (err) {
+    if (err) return res.status(500).json({ error: err.message });
+    res.status(200).json({ id: this.lastID, description });
+  });
+
+});
+
+// GET: Song by ID
 app.get('/getsong/:id', (req, res) => {
   const sql = `SELECT * FROM Songs WHERE id = ?`;
   // console.log(`Fetching song with ID: ${req.params.id} : ${sql}`);
