@@ -8,7 +8,16 @@
 </head>
 <body>   
     <style>
-       textarea {
+        
+    .range {
+        accent-color: black;
+        background: grey;
+        color: black;
+        width: 60px;
+        height: 10px;
+    }
+
+        textarea {
             resize: none;
         } 
     </style> 
@@ -39,12 +48,9 @@
         <button id="btnClose">Close</button>
     </dialog>
     <script>
-        const lyrics = document.querySelector('#lyrics');
-        
+        const lyrics = document.querySelector('#lyrics');        
         const btnOpenLyrics = document.querySelector('#btnOpenLyrics');
-
         const Songs = ['Inspiration','Borrowed Time','Changes', 'Transcend'];       
-
         const tBody = document.querySelector('tbody');
         const SongTemplate = document.querySelector('#SongTemplate');
         
@@ -56,24 +62,24 @@
                 td = clone.querySelectorAll("td");
                 td[0].textContent = song;
                 td[1].innerHTML = `
-                <i data-playing="false" role="switch" class="ph-fill ph-play" id="btnPlayPause${i}" onclick="playSong('#audio${i}', '#btnPlayPause${i}')"></i>
-                <i class="ph-fill ph-stop" id="btnStop${i}" onclick="stopSong('#audio${i}', '#btnPlayPause${i}')"></i>
+                <i data-playing="false" role="switch" class="ph-fill ph-play" id="btnPlayPause${i}" onclick="playSong('#audio${i}', '#btnPlayPause${i}', '#range${i}')"></i>
+                <i class="ph-fill ph-stop" id="btnStop${i}" onclick="stopSong('#audio${i}', '#btnPlayPause${i}', '#range${i}')"></i>
+                <input type="range" class="range" value="0" id="range${i}"/>
                 <audio id="audio${i}" src="./audio/${song}.mp3"></audio>`;
 
-                tBody.appendChild(clone);              
+                tBody.appendChild(clone);                            
                 
-                console.log(song, i);           
-            })
-            
+            })            
         }
         
         listSongs();
         
-        function playSong(audio, playBtn) {
+        function playSong(audio, playBtn, range) {
             
             const audioContext = new AudioContext();
             const audioElement = document.querySelector(audio);  
-            const playButton = document.querySelector(playBtn);                          
+            const playButton = document.querySelector(playBtn);  
+            const songRange = document.querySelector(range);
                         
             // Check if context is in suspended state (autoplay policy)
             if (audioContext.state === "suspended") {
@@ -82,32 +88,44 @@
 
             // Play or pause track depending on state
             if (playButton.dataset.playing === "false") {
+                audioElement.currentTime = songRange.value;
                 audioElement.play();
                 playButton.dataset.playing = "true";
                 playButton.classList.replace('ph-play','ph-pause');
-                console.log('playing');
+
+                setInterval(() => {
+                    songRange.value = audioElement.currentTime;
+                }, 500);                
 
             } else if (playButton.dataset.playing === "true") {
                 audioElement.pause();
                 playButton.dataset.playing = "false";
-                playButton.classList.replace('ph-pause','ph-play');
-                console.log('pausing');
+                playButton.classList.replace('ph-pause','ph-play');                
             }   
+
+            songRange.addEventListener('click', () => {
+                console.log(songRange.value);
+                audioElement.currentTime = songRange.value;
+                audioElement.play();
+                playButton.dataset.playing = "true";
+                playButton.classList.replace('ph-play','ph-pause');                
+
+            });            
         }
 
-        function stopSong(audio, playBtn) {
+        function stopSong(audio, playBtn, range) {
 
             const audioElement = document.querySelector(audio);  
             const playButton = document.querySelector(playBtn);  
+            const songRange = document.querySelector(range);
 
             if (playButton.dataset.playing === "true") {
                 audioElement.pause();    
                 audioElement.currentTime = 0;
-                console.log(audioElement.currentTime);
+                songRange.value = 0;
     
                 playButton.dataset.playing = "false";
-                playButton.classList.replace('ph-pause','ph-play');
-                console.log('stopping');
+                playButton.classList.replace('ph-pause','ph-play');                
             }
         }
 

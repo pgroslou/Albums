@@ -19,6 +19,8 @@ audio {
     display: block;
 }
 
+
+
 html:has(dialog[open]:modal) {
     overflow: hidden;
 }
@@ -50,6 +52,14 @@ textarea {
     font-family: sans-serif;
     border-radius: 6px;
     /* width: 20ch; */
+}
+
+.range {
+    accent-color: whitesmoke;
+    background: grey;
+    color: black;
+    width: 60px;
+    height: 5px;
 }
 
 /* textarea {

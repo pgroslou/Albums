@@ -8,6 +8,7 @@ let clone;
 let td;
 let url;
 let img;
+let sid = 0;
 // let link;
 // let numSongs = 0;
 
@@ -66,14 +67,16 @@ async function loadSongs(id, albumName) {
 
     for (let x = 0; x < songs.length; x++) {
 
-        let song = songs[x].SongName;
+        let song = songs[x].SongName.trim();
         clone = document.importNode(songTemplate.content, true);
         td = clone.querySelectorAll("td");
         td[0].textContent = songs[x].AlbumOrder;
         td[1].textContent = song;
+        sid = x;
         td[2].innerHTML = `
-                <i data-playing="false" role="switch" class="ph-fill ph-play" id="btnPlayPause${x}" onclick="playSong('#audio${x}', '#btnPlayPause${x}')"></i>
-                <i class="ph-fill ph-stop" id="btnStop${x}" onclick="stopSong('#audio${x}', '#btnPlayPause${x}')"></i>
+                <i data-playing="false" role="switch" class="ph-fill ph-play" id="btnPlayPause${x}" onclick="playSong('#audio${x}', '#btnPlayPause${x}', '#range${x}')"></i>
+                <i class="ph-fill ph-stop" id="btnStop${x}" onclick="stopSong('#audio${x}', '#btnPlayPause${x}', '#range${x}')"></i>                
+                <input type="range" class="range" value="0" id="range${x}" onclick="songProgress('#audio${x}', '#btnPlayPause${x}', '#range${x}')" /> 
                 <audio id="audio${x}" src="./audio/${song}.mp3"></audio>`;
 
         td[3].textContent = songs[x].RunTime.replace('0:0', ''); // Remove leading "0:0" if present
@@ -110,11 +113,14 @@ async function getLyrics(id) {
     });
 }
 
-function playSong(audio, playBtn) {
+let intervalID;
+
+function playSong(audio, playBtn, range) {
 
     const audioContext = new AudioContext();
     const audioElement = document.querySelector(audio);
     const playButton = document.querySelector(playBtn);
+    const songRange = document.querySelector(range);
 
     // Check if context is in suspended state (autoplay policy)
     if (audioContext.state === "suspended") {
@@ -123,31 +129,58 @@ function playSong(audio, playBtn) {
 
     // Play or pause track depending on state
     if (playButton.dataset.playing === "false") {
+        audioElement.currentTime = songRange.value;
         audioElement.play();
         playButton.dataset.playing = "true";
         playButton.classList.replace('ph-play', 'ph-pause');
 
+        intervalID = setInterval(() => {
+            songRange.value = audioElement.currentTime;
+        }, 500);
+
     } else if (playButton.dataset.playing === "true") {
         audioElement.pause();
+        clearInterval(intervalID);
+        intervalID = null;
         playButton.dataset.playing = "false";
         playButton.classList.replace('ph-pause', 'ph-play');
     }
 }
 
-function stopSong(audio, playBtn) {
+function songProgress(audio, playBtn, range) {
 
     const audioElement = document.querySelector(audio);
     const playButton = document.querySelector(playBtn);
+    const songRange = document.querySelector(range);
+    let p = audioElement.currentTime
+
+    audioElement.currentTime = songRange.value;
+    console.log(audioElement.currentTime);
+    audioElement.play();
+    playButton.dataset.playing = "true";
+    playButton.classList.replace('ph-play', 'ph-pause');
+}
+
+
+function stopSong(audio, playBtn, range) {
+
+    const audioElement = document.querySelector(audio);
+    const playButton = document.querySelector(playBtn);
+    const songRange = document.querySelector(range);
 
     if (playButton.dataset.playing === "true") {
         audioElement.pause();
         audioElement.currentTime = 0;
+        songRange.value = 0;
+        clearInterval(intervalID);
+        intervalID = null;
 
         playButton.dataset.playing = "false";
         playButton.classList.replace('ph-pause', 'ph-play');
     }
 }
 
+// Number of Songs on the Album
 async function numSongs(id) {
 
     url = `/songs/${id}`;
@@ -157,6 +190,7 @@ async function numSongs(id) {
     return result.data.length;
 }
 
+// Total Runtime of the Album
 async function totalRunTime(id) {
 
     url = `/songs/${id}`;

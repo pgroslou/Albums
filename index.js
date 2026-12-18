@@ -124,13 +124,13 @@ app.get('/albums/:id', (req, res) => {
 // PATCH: Update Song record
 app.patch('/patchsong/:id', (req, res) => {
   const { id } = req.params;
-  const { AlbumId, AlbumOrder, SongName, RunTime, Singer, Leveled, Ready, VolAdjustment, description } = req.body;
-  const sql = `UPDATE Songs SET AlbumId=?, AlbumOrder=?, SongName=?, RunTime=?, Singer=?, Leveled=?, Ready=?, VolAdjustment=?, description=? WHERE id=${id}`;
-  console.log(id, SongName);
+  const { AlbumId, AlbumOrder, SongName, RunTime, Singer, Leveled, Ready, VolAdjustment } = req.body;
+  const sql = `UPDATE Songs SET AlbumId=?, AlbumOrder=?, SongName=?, RunTime=?, Singer=?, Leveled=?, Ready=?, VolAdjustment=? WHERE id=${id}`;
+  // console.log(id, SongName);
 
-  db.run(sql, [AlbumId, AlbumOrder, SongName, RunTime, Singer, Leveled, Ready, VolAdjustment, description], function (err) {
+  db.run(sql, [AlbumId, AlbumOrder, SongName, RunTime, Singer, Leveled, Ready, VolAdjustment], function (err) {
     if (err) return res.status(500).json({ error: err.message });
-    res.status(200).json({ id: this.lastID, AlbumId, AlbumOrder, SongName, RunTime, Singer, Leveled, Ready, VolAdjustment, description });
+    res.status(200).json({ id: this.lastID, AlbumId, AlbumOrder, SongName, RunTime, Singer, Leveled, Ready, VolAdjustment });
   });
 });
 
@@ -180,7 +180,7 @@ app.delete('/albums/:id', (req, res) => {
   });
 });
 
-// DELETE: Remove a Song by ID
+// DELETE: Remove a Song by Song ID
 app.delete('/song/:id', (req, res) => {
   const sql = 'DELETE FROM Songs WHERE id = ?';
 
