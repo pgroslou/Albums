@@ -169,7 +169,9 @@ async function listSongs() {
     });
 
     const summaryRow = document.createElement("tr");
-    summaryRow.innerHTML = `<td></td><td style="text-align: right;">Totals:</td><td style="text-align: left;">${songs.length} Songs</td><td>${toTimeString(songs.reduce((total, song) => total + toSeconds(song.RunTime), 0))} h:m:s</td>`;
+    summaryRow.innerHTML = `<td></td>
+    <td class="summary" style="text-align: right;">Totals:</td><td class="summary">${songs.length} Songs</td>
+    <td class="summary">${toTimeString(songs.reduce((total, song) => total + toSeconds(song.RunTime), 0))} h:m:s</td>`;
     tbodySongs.appendChild(summaryRow);
 
     addEventListeners();

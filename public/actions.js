@@ -73,11 +73,12 @@ async function loadSongs(id, albumName) {
         td[0].textContent = songs[x].AlbumOrder;
         td[1].textContent = song;
         sid = x;
-        td[2].innerHTML = `
+        td[2].innerHTML = `<div class="SongPlayer">
                 <i data-playing="false" role="switch" class="ph-fill ph-play" id="btnPlayPause${x}" onclick="playSong('#audio${x}', '#btnPlayPause${x}', '#range${x}')"></i>
                 <i class="ph-fill ph-stop" id="btnStop${x}" onclick="stopSong('#audio${x}', '#btnPlayPause${x}', '#range${x}')"></i>                
                 <input type="range" class="range" value="0" id="range${x}" onclick="songProgress('#audio${x}', '#btnPlayPause${x}', '#range${x}')" /> 
-                <audio id="audio${x}" src="./audio/${song}.mp3"></audio>`;
+                <audio id="audio${x}" src="./audio/${song}.mp3"></audio>
+                </div>`;
 
         td[3].textContent = songs[x].RunTime.replace('0:0', ''); // Remove leading "0:0" if present
         td[4].innerHTML = `<i id="btnOpenLyrics" class="ph-fill ph-file" onclick="getLyrics(${songs[x].id})"></i>`
@@ -85,7 +86,7 @@ async function loadSongs(id, albumName) {
         tbodySong.appendChild(clone);
     }
     const summaryRow = document.createElement("tr");
-    summaryRow.innerHTML = `<td></td><td></td><td style="text-align: right;">Total:  </td><td>${toTimeString(songs.reduce((total, song) => total + toSeconds(song.RunTime), 0))}</td>`;
+    summaryRow.innerHTML = `<td></td><td></td><td style="text-align: right;">Total:  </td><td>${toTimeString(songs.reduce((total, song) => total + toSeconds(song.RunTime), 0))}</td><td></td>`;
     tbodySong.appendChild(summaryRow);
 }
 
@@ -93,10 +94,7 @@ async function getLyrics(id) {
 
     const dlgViewLyrics = document.getElementById('dlgViewLyrics');
     const btnClose = document.getElementById('btnClose');
-    // const btnSave = document.querySelector('#btnSave');
     const title = document.getElementById('SongTitle');
-
-    // sid = id;
 
     dlgViewLyrics.showModal();
 
@@ -108,7 +106,6 @@ async function getLyrics(id) {
     Songlyrics.value = result.data[0].description;
 
     btnClose.addEventListener('click', () => {
-        // lyricsForm.reset();
         dlgViewLyrics.close();
     });
 }
@@ -152,15 +149,13 @@ function songProgress(audio, playBtn, range) {
     const audioElement = document.querySelector(audio);
     const playButton = document.querySelector(playBtn);
     const songRange = document.querySelector(range);
-    let p = audioElement.currentTime
 
-    audioElement.currentTime = songRange.value;
-    console.log(audioElement.currentTime);
+    audioElement.currentTime = audioElement.duration * (songRange.value / 100);
+
     audioElement.play();
     playButton.dataset.playing = "true";
     playButton.classList.replace('ph-play', 'ph-pause');
 }
-
 
 function stopSong(audio, playBtn, range) {
 
