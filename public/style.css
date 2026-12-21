@@ -15,12 +15,6 @@ img {
     cursor: pointer;
 }
 
-/* audio {
-    display: block;
-} */
-
-
-
 html:has(dialog[open]:modal) {
     overflow: hidden;
 }
@@ -56,23 +50,28 @@ textarea {
 
 
 .SongPlayer {
-    /* background: red; */
+    /* background: lightgrey; */
     display: block;
-    padding: 5px;
+    padding: 0px;
+    /* border: 3px solid #22222271;
+    border-radius: 10px; */
     align-items: center;
     justify-items: left;
 }
 
 i {
-    padding-right: 5px;
+    padding: 0px;
+    margin: 3px;
 }
 
 .range {
     accent-color: whitesmoke;
     background: grey;
     color: black;
+    margin-bottom: 5px;
+    padding: 0px;
     width: 60px;
-    height: 5px;
+    height: 10px;
 }
 
 label {
@@ -203,13 +202,13 @@ form {
     /* border: 2px solid;     */
 }
 
-.layout {
+/* .layout {
     padding: 8px;
     justify-self: end;
     font-size: 20px;
     color: black;
     cursor: pointer;
-}
+} */
 
 @media (max-width: 1000px) {
 
@@ -245,26 +244,6 @@ form {
     }
 }
 
-/* .icons {
-    padding: 8px;
-    font-size: 20px;
-    color: black;
-    justify-self: start;
-    cursor: pointer;
-}
-
-.icons-hidden {
-    display: none;
-} */
-
-/* .loginBtn-hidden {
-    display: none;
-}
-
-.fileUpload-hidden {
-    display: none;
-} */
-
 table {
     border-collapse: collapse;
     width: 100%;
@@ -294,8 +273,6 @@ td {
     vertical-align: top;
 }
 
-
-
 .over {
     background-color: lightblue;
 }
@@ -308,15 +285,6 @@ td {
 .hide-cell {
     display: none;
 }
-
-/* .tblTitle {
-    font-size: 1.2rem;
-    font-weight: bold;
-}
-
-.tblTitle:hover {
-    cursor: pointer;
-} */
 
 @media (max-width: 1000px) {
     th {
