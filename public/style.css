@@ -70,7 +70,7 @@ i {
     color: black;
     margin-bottom: 5px;
     padding: 0px;
-    width: 80px;
+    width: 70px;
     height: 10px;
 }
 
@@ -111,7 +111,7 @@ input[type="checkbox"] {
 }
 
 .formButtons {
-    text-align: center;
+    text-align: left;
 }
 
 .modal {
@@ -174,8 +174,6 @@ legend {
     font-weight: bold;
     color: #222;
 }
-
-
 
 .formAction,
 .action-btn,
@@ -267,7 +265,7 @@ th {
 
 td {
     border: 0.5px solid #443838;
-    /* border: 0.5px solid #aaa; */
+    /* border: 0.5px solid #777; */
     border-style: solid none solid none;
     /* background: #ccc; */
     padding: 10px;
@@ -353,7 +351,7 @@ td {
     justify-self: end;
 }
 
-.title p {
+/* .title p {
     font-family: Arial;
     font-size: 1.5rem;
     font-weight: bold;
@@ -364,7 +362,7 @@ td {
     min-width: 80px;
     max-width: 90px;
     padding: 10px;
-}
+} */
 
 .dialogImg {
     width: 40px;

@@ -76,7 +76,7 @@ async function loadSongs(id, albumName) {
         td[2].innerHTML = `<div id="SongPlayer" class="SongPlayer">
                 <i data-playing="false" role="switch" class="ph-fill ph-play" id="btnPlayPause${x}" onclick="playSong('#audio${x}', '#btnPlayPause${x}', '#range${x}', '#currentTimeDsp${x}')"></i>
                 <i class="ph-fill ph-stop" id="btnStop${x}" onclick="stopSong('#audio${x}', '#btnPlayPause${x}', '#range${x}', '#currentTimeDsp${x}')"></i>                
-                <input type="range" class="range" value="0" id="range${x}" onclick="songProgress('#audio${x}', '#btnPlayPause${x}', '#range${x}')" /> 
+                <input type="range" class="range" value="0" id="range${x}" onchange="songProgress('#audio${x}', '#btnPlayPause${x}', '#range${x}')" /> 
                 <span id="currentTimeDsp${x}">00:00</span>
                 <audio id="audio${x}" src="./audio/${song}.mp3"></audio>
                 </div>`;

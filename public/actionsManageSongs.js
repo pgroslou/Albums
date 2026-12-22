@@ -4,10 +4,8 @@ const songOptionTemplate = document.querySelector("#Mng-song-form-option");
 const albumSelect = document.getElementById('Mng-song-albumName');
 const formUpload = document.getElementById('fileUploadForm');
 
-
 const form = document.querySelector("#Mng-song-form");
 const submitter = document.querySelector("#Mng-song-form-submit");
-
 const saveSong = document.querySelector("#Mng-song-form-update");
 
 let clone;
@@ -26,7 +24,6 @@ form.addEventListener('submit', async (e) => {
     const formData = new FormData(form, submitter);
     const leveled = formData.get('Leveled') === null ? 0 : 1;
     const ready = formData.get('Ready') === null ? 0 : 1;
-    // console.log(`Form Data: ${JSON.stringify(Object.fromEntries(formData.entries()))}`);
 
     const response = await fetch('/song', {
         method: 'POST',
@@ -36,7 +33,7 @@ form.addEventListener('submit', async (e) => {
     const result = await response.json();
 
     cleartheForm();
-    listSongs();
+    await listSongs();
     ActionMsg('Song Added!');
 });
 
@@ -60,8 +57,6 @@ async function loadSong(id) {
     const albumName = albumSelect.options[albumSelect.selectedIndex].textContent;
     // document.getElementById("Mng-album-form-picture").src = `images/${albumName}.jpg`;
 
-    // console.log(albumSelect.options[albumSelect.selectedIndex].textContent);
-
     topOfPage();
 }
 
@@ -80,8 +75,9 @@ saveSong.addEventListener('click', async (e) => {
     });
 
     cleartheForm();
-    listSongs();
+    await listSongs();
     ActionMsg('Song updated!');
+    console.log('Song updated!');
 });
 
 // Delete a Song         
@@ -109,13 +105,13 @@ function deleteSong() {
         modal.close();
     });
 
-    btnYes.addEventListener('click', () => {
+    btnYes.addEventListener('click', async (e) => {
         fetch(`/song/${id}`, { method: 'DELETE' });
 
         modal.close();
 
         cleartheForm();
-        listSongs();
+        await listSongs();
         ActionMsg('Song Deleted!');
     });
 }
@@ -316,35 +312,14 @@ async function addAlbumsToSelect() {
         option.textContent = result.data[x].name;
         option.value = result.data[x].id;
         albumSelect.appendChild(clone);
-
-        //     clone = document.importNode(songOptionTemplate.content, true);
-        //     option = clone.querySelector("option");
-        //     option.textContent = result.data[x].name;
-        //     option.value = result.data[x].id;
-        //     albumFilter.appendChild(clone);
-
     }
 }
 
-// albumFilter.addEventListener('change', async (e) => {
 albumSelect.addEventListener('change', async (e) => {
-
     const idx = e.target.selectedIndex;
     filter = e.target.options[idx].textContent;
     listSongs();
 });
-
-// albumSelect.addEventListener('change', async (e) => {
-
-//     const img = document.getElementById('Mng-album-form-picture');
-//     const idx = e.target.selectedIndex;
-//     if (idx === 0) {
-//         img.src = '';
-//         return;
-//     }
-
-//     img.src = `images/${e.target.options[idx].textContent}.jpg`;
-// });
 
 function clearTable(tableBody) {
     // Remove existing rows from the table body
@@ -380,8 +355,6 @@ function ActionMsg(msg) {
 function cleartheForm() {
     form.reset();
     ActionMsg('');
-    // document.getElementById("Mng-album-form-picture").src = ``;
-    // loadProducts('name','','grid', 'ASC');    
 }
 
 function topOfPage() {

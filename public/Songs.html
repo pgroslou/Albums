@@ -13,8 +13,7 @@
     <a class="Mng-buttons" href="index.html">< Back to Home</a>
     <a class="Mng-buttons" href="Albums.html">Manage Albums</a>    
     <br>    
-    <br>
-    <span id="ActionMsg"></span>  
+    <br>    
     <p>Use this form to Add / Update or Delete the songs in the list below.</p>
     <form id="Mng-song-form">
         <table>
@@ -56,7 +55,8 @@
                 </td> -->
             </tr>
             <tr>
-                <td colspan="10" class="formButtons">
+                <td colspan="2"><span id="ActionMsg"></span></td>
+                <td colspan="8" class="formButtons">
                     <button type="submit" class="formAction" id="Mng-song-form-submit">Add Song</button>
                     <button type="button" class="formAction" id="Mng-song-form-update">Update Song</button>                
                     <button type="button" class="formAction" id="Mng-song-form-clear" onclick="cleartheForm()">Clear Form</button>
@@ -64,9 +64,9 @@
                     
                 </td>                
             </tr>
-            <tr>
+            <!-- <tr>
                 
-            </tr>
+            </tr> -->
         </table>
     </form>    
     <br>
@@ -79,7 +79,7 @@
     >
         <fieldset>
             <legend>Select Song(s) to Upload</legend>
-            <span>Note: Song must be an .mp3 to be played from the home page!</span><br>
+            <span>Note: Song must be an .mp3 and the same name as the song title to be played from the home page!</span><br>
             <input style="display:none" type="radio" id="vstfile" name="fileupload" value="song" checked/>            
             <input type="file" id="file" accept=".mp3" name="files" multiple/>
             <button type="submit" class="formAction" id="uploadBtn">Upload</button>
