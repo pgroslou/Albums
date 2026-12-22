@@ -37,6 +37,24 @@
         <div id="Mng-album-form-picture-container">
             <p>Album Cover:</p>
             <img id="Mng-album-form-picture" class="formPicture" src=""  />
+        </div>
+        <div>
+            <br>
+            <form
+                id="fileUploadForm"
+                action="/songUpload"
+                class="fileUpload-hidden"
+                method="post"
+                enctype="multipart/form-data"
+    >
+                <fieldset>
+                    <legend>Select Image(s) to Upload</legend>      
+                    <span>Note: Image must be an .jpg to show on the home page!</span><br>              
+                    <input style="display:none" type="radio" id="imgfile" name="fileupload" value="images" checked/>                    
+                    <input type="file" id="file" accept=".jpg" name="files" multiple/>
+                    <button type="submit" class="formAction" id="uploadBtn">Upload</button>
+                </fieldset>
+            </form>
         </div>        
     </div>
     <br>

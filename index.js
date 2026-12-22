@@ -2,7 +2,7 @@
 const express = require('express');
 const db = require('./database');
 // const fs = require('fs/promises');
-// const multer = require('multer');
+const multer = require('multer');
 // const path = require('path');
 const net = require('net');
 // const bcrypt = require('bcrypt');
@@ -199,6 +199,56 @@ app.delete('/songs/:albumid', (req, res) => {
     res.json({ message: 'Deleted Songs successfully' });
   });
 });
+
+// Upload Files...
+const DESTINATIONS = {
+  song: 'public/audio/',
+  images: 'public/images/'
+};
+
+const storage = multer.diskStorage({
+
+  destination: (req, file, cb) => {
+    const dir = DESTINATIONS[req.body.fileupload];
+    if (!dir) return cb(new Error('Invalid destination'));
+    cb(null, dir);
+  },
+  filename: (req, file, cb) => {
+    // never trust the client's filename
+    const fn = file.originalname;
+    cb(null, `${fn}`);
+  }
+});
+
+const upload = multer({
+  storage,
+  limits: { fileSize: 5 * 1024 * 1024 * 100 }, // 524 MB
+  fileFilter: (req, file, cb) => {
+    const ok = "*.*";
+    cb(ok ? null : new Error('Unsupported file type'), ok);
+  }
+});
+
+app.post('/songUpload', upload.array('files', 5), (req, res) => {
+
+  if (!req.files.length) return res.status(400).send(`<h2>Error: No file(s) Selected</h2><br/><a href="/Songs.html">Back to Songs</a><br><br><a href="/Albums.html">Back to Albums</a>`);
+  let fl = req.files.map(f => f.filename);
+  res.status(200).send(`<h2>File(s) uploaded: ${fl} </h2><br/><a href="/Songs.html">Back to Songs</a><br><br><a href="/Albums.html">Back to Albums</a>`);
+
+});
+
+app.use((err, req, res, next) => {
+
+  if (err) {
+    if (err.code === 'LIMIT_UNEXPECTED_FILE') {
+      return res.status(400).send(`<h2>Error: More than 5 files selected</h2><br/><a href="/Songs.html">Back to Songs</a><br><br><a href="/Albums.html">Back to Albums</a>`);
+    }
+    return res.status(400).send(`<h2>Error: ${err.message}</h2><br/><a href="/Songs.html">Back to Songs</a><br><br><a href="/Albums.html">Back to Albums</a>`);
+  }
+  next(err);
+});
+// End File Upload
+
 
 function isPortAvailable(port, host = 'localhost') {
   return new Promise((resolve) => {

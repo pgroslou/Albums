@@ -64,9 +64,28 @@
                     
                 </td>                
             </tr>
+            <tr>
+                
+            </tr>
         </table>
     </form>    
-
+    <br>
+    <form
+        id="fileUploadForm"
+        action="/songUpload"
+        class="fileUpload-hidden"
+        method="post"
+        enctype="multipart/form-data"
+    >
+        <fieldset>
+            <legend>Select Song(s) to Upload</legend>
+            <span>Note: Song must be an .mp3 to be played from the home page!</span><br>
+            <input style="display:none" type="radio" id="vstfile" name="fileupload" value="song" checked/>            
+            <input type="file" id="file" accept=".mp3" name="files" multiple/>
+            <button type="submit" class="formAction" id="uploadBtn">Upload</button>
+        </fieldset>
+    </form>
+    <br>
     <table id="MngSongs">
         <!-- <caption>Manage Songs</caption>    -->
         <thead class="tHeader">            

@@ -73,10 +73,11 @@ async function loadSongs(id, albumName) {
         td[0].textContent = songs[x].AlbumOrder;
         td[1].textContent = song;
         sid = x;
-        td[2].innerHTML = `<div class="SongPlayer">
-                <i data-playing="false" role="switch" class="ph-fill ph-play" id="btnPlayPause${x}" onclick="playSong('#audio${x}', '#btnPlayPause${x}', '#range${x}')"></i>
-                <i class="ph-fill ph-stop" id="btnStop${x}" onclick="stopSong('#audio${x}', '#btnPlayPause${x}', '#range${x}')"></i>                
+        td[2].innerHTML = `<div id="SongPlayer" class="SongPlayer">
+                <i data-playing="false" role="switch" class="ph-fill ph-play" id="btnPlayPause${x}" onclick="playSong('#audio${x}', '#btnPlayPause${x}', '#range${x}', '#currentTimeDsp${x}')"></i>
+                <i class="ph-fill ph-stop" id="btnStop${x}" onclick="stopSong('#audio${x}', '#btnPlayPause${x}', '#range${x}', '#currentTimeDsp${x}')"></i>                
                 <input type="range" class="range" value="0" id="range${x}" onclick="songProgress('#audio${x}', '#btnPlayPause${x}', '#range${x}')" /> 
+                <span id="currentTimeDsp${x}">00:00</span>
                 <audio id="audio${x}" src="./audio/${song}.mp3"></audio>
                 </div>`;
 
@@ -86,7 +87,7 @@ async function loadSongs(id, albumName) {
         tbodySong.appendChild(clone);
     }
     const summaryRow = document.createElement("tr");
-    summaryRow.innerHTML = `<td></td><td></td><td style="text-align: right;">Total:  </td><td>${toTimeString(songs.reduce((total, song) => total + toSeconds(song.RunTime), 0))}</td><td></td>`;
+    summaryRow.innerHTML = `<td></td><td></td><td class="summary" style="text-align: right;">Total:  </td><td class="summary">${toTimeString(songs.reduce((total, song) => total + toSeconds(song.RunTime), 0))}</td><td></td>`;
     tbodySong.appendChild(summaryRow);
 }
 
@@ -112,12 +113,16 @@ async function getLyrics(id) {
 
 let intervalID;
 
-function playSong(audio, playBtn, range) {
+function playSong(audio, playBtn, range, span) {
 
     const audioContext = new AudioContext();
     const audioElement = document.querySelector(audio);
     const playButton = document.querySelector(playBtn);
     const songRange = document.querySelector(range);
+    const ctDisplay = document.querySelector(span);
+
+    console.log(ctDisplay);
+
 
     // Check if context is in suspended state (autoplay policy)
     if (audioContext.state === "suspended") {
@@ -132,7 +137,7 @@ function playSong(audio, playBtn, range) {
         playButton.classList.replace('ph-play', 'ph-pause');
 
         intervalID = setInterval(() => {
-            songRange.value = audioElement.currentTime;
+            ctDisplay.textContent = toTimeString(audioElement.currentTime);
         }, 500);
 
     } else if (playButton.dataset.playing === "true") {
@@ -153,15 +158,17 @@ function songProgress(audio, playBtn, range) {
     audioElement.currentTime = audioElement.duration * (songRange.value / 100);
 
     audioElement.play();
+
     playButton.dataset.playing = "true";
     playButton.classList.replace('ph-play', 'ph-pause');
 }
 
-function stopSong(audio, playBtn, range) {
+function stopSong(audio, playBtn, range, span) {
 
     const audioElement = document.querySelector(audio);
     const playButton = document.querySelector(playBtn);
     const songRange = document.querySelector(range);
+    const ctDisplay = document.querySelector(span);
 
     if (playButton.dataset.playing === "true") {
         audioElement.pause();
@@ -169,6 +176,7 @@ function stopSong(audio, playBtn, range) {
         songRange.value = 0;
         clearInterval(intervalID);
         intervalID = null;
+        ctDisplay.textContent = '00:00';
 
         playButton.dataset.playing = "false";
         playButton.classList.replace('ph-pause', 'ph-play');
@@ -212,7 +220,7 @@ function toSeconds(timeStr) {
 function toTimeString(totalSeconds) {
     const h = Math.floor(totalSeconds / 3600);
     const m = Math.floor((totalSeconds % 3600) / 60);
-    const s = totalSeconds % 60;
+    const s = Math.floor(totalSeconds % 60);
     return [h, m, s].map(n => String(n).padStart(2, '0')).join(':').replace(/^00:/, '');
     // return [h, m, s].map(n => String(n)).join(':');
 }
