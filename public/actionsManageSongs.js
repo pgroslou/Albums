@@ -268,7 +268,7 @@ function SaveOrder() {
     const rows = document.querySelectorAll('.draggable-item');
 
     if (totalNumSongs === rows.length) {
-        ActionMsg(`Can't Drag n Drop when all songs are listed! Select an Album.`);
+        ActionMsg(`Can't Drag n Drop when all songs are listed!`);
         return;
     }
 

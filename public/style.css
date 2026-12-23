@@ -121,6 +121,7 @@ input[type="checkbox"] {
 span {
     font-size: 1rem;
     padding: 8px;
+    overflow-wrap: anywhere;
 }
 
 .SearchText {
@@ -274,6 +275,10 @@ td {
     vertical-align: top;
 }
 
+.SongForm td {
+    background-color: grey;
+}
+
 .over {
     background-color: lightblue;
 }
@@ -385,3 +390,38 @@ td {
     max-height: 350px;
     padding: 10px;
 }
+
+/* Nav Bar */
+
+.navbar ul {
+    list-style-type: none;
+    background-color: grey;
+    padding: 0px;
+    margin: 0px;
+    overflow: hidden;
+}
+
+.navbar a {
+    color: whitesmoke;
+    text-decoration: none;
+    padding: 15px;
+    display: block;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.navbar a:hover {
+    background-color: brown;
+}
+
+.navbar li {
+    float: left;
+}
+
+.navbar i {
+    color: #222;
+    padding: 3px;
+}
+
+
+/* Nav Bar */

@@ -10,14 +10,22 @@
 </head>
 <body>
     <h1>Manage Songs</h1>
-    <a class="Mng-buttons" href="index.html">< Back to Home</a>
+   <nav class="navbar">
+        <ul>
+            <li><a href="/index.html"><i class="ph-fill ph-house"></i>Home</a></li>
+            <li><a href="/Albums.html"><i class="ph-fill ph-vinyl-record"></i>Albums</a></li>
+            <li><a href="/Songs.html"><i class="ph-fill ph-music-notes"></i>Songs</a></li>
+            <li><a href="/Help.html"><i class="ph-fill ph-question"></i>Help</a></li>    
+        </ul>
+    </nav>
+    <!-- <a class="Mng-buttons" href="index.html">< Back to Home</a>
     <a class="Mng-buttons" href="Albums.html">Manage Albums</a>    
-    <br>    
+    <br>     -->
     <br>    
     <p>Use this form to Add / Update or Delete the songs in the list below.</p>
     <form id="Mng-song-form">
         <table>
-            <tr class="AlbumSongList drag  gable-item" draggable="true">                
+            <tr class="SongForm">   <!-- AlbumSongList -->
                 <td>
                     <input type="text" class="ShortField" id="Mng-song-id" placeholder="ID" name="id"/>
                 </td>                        
