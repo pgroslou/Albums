@@ -410,8 +410,8 @@ td {
     font-family: Arial, Helvetica, sans-serif;
 }
 
-.navbar a:hover {
-    background-color: brown;
+.navbar li:hover {
+    background: #bc2434;
 }
 
 .navbar li {
@@ -421,6 +421,10 @@ td {
 .navbar i {
     color: #222;
     padding: 3px;
+}
+
+.navbar .Selected {
+    background: #bc2434;
 }
 
 
