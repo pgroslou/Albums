@@ -77,17 +77,17 @@ async function loadSongs(id, albumName) {
                 <i data-playing="false" role="switch" class="ph-fill ph-play" id="btnPlayPause${x}" onclick="playSong('#audio${x}', '#btnPlayPause${x}', '#range${x}', '#currentTimeDsp${x}')"></i>
                 <i class="ph-fill ph-stop" id="btnStop${x}" onclick="stopSong('#audio${x}', '#btnPlayPause${x}', '#range${x}', '#currentTimeDsp${x}')"></i>                
                 <input type="range" class="range" value="0" id="range${x}" onchange="songProgress('#audio${x}', '#btnPlayPause${x}', '#range${x}')" /> 
-                <span id="currentTimeDsp${x}">00:00</span>
+                <span id="currentTimeDsp${x}">00:00</span> / <span>${songs[x].RunTime.replace('0:0', '')}</span>
                 <audio id="audio${x}" src="./audio/${song}.mp3"></audio>
                 </div>`;
 
-        td[3].textContent = songs[x].RunTime.replace('0:0', ''); // Remove leading "0:0" if present
-        td[4].innerHTML = `<i id="btnOpenLyrics" class="ph-fill ph-file" onclick="getLyrics(${songs[x].id})"></i>`
+        // td[3].textContent = songs[x].RunTime.replace('0:0', '');
+        td[3].innerHTML = `<i id="btnOpenLyrics" class="ph-fill ph-file" onclick="getLyrics(${songs[x].id})"></i>`
 
         tbodySong.appendChild(clone);
     }
     const summaryRow = document.createElement("tr");
-    summaryRow.innerHTML = `<td></td><td></td><td class="summary" style="text-align: right;">Total:  </td><td class="summary">${toTimeString(songs.reduce((total, song) => total + toSeconds(song.RunTime), 0))}</td><td></td>`;
+    summaryRow.innerHTML = `<td></td><td></td><td class="summary" style="text-align: right;">Total runtime: ${toTimeString(songs.reduce((total, song) => total + toSeconds(song.RunTime), 0))}</td><td></td>`;
     tbodySong.appendChild(summaryRow);
 }
 
