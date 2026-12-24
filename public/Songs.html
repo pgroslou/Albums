@@ -27,54 +27,32 @@
         <table>
             <tr class="SongForm">   <!-- AlbumSongList -->
                 <td>
-                    <input type="text" class="ShortField" id="Mng-song-id" placeholder="ID" name="id"/>
-                </td>                        
-                <td>
+                    <input type="text" class="ShortField" id="Mng-song-id" placeholder="ID" name="id"/>                
                     <select id="Mng-song-albumName" name="AlbumId" required>
                         <option value="">Select an Album</option>
                         <!-- Album options will be populated by JavaScript -->
-                    </select>
-                </td>
-                <td>
-                    <input type="number" class="ShortField" id="Mng-song-albumOrder" placeholder="Order" name="AlbumOrder" required />
-                </td>
-                <td>
-                    <input type="text" class="LongField" id="Mng-song-name" placeholder="Song Name" name="SongName" required />
-                </td>
-                <td>
-                    <input type="text" class="ShortField" id="Mng-song-runtime" placeholder="0:00:00" name="RunTime"/>
-                </td>
-                <td>
+                    </select>                
+                    <input type="number" class="ShortField" id="Mng-song-albumOrder" placeholder="Order" name="AlbumOrder" required />                
+                    <input type="text" class="LongField" id="Mng-song-name" placeholder="Song Name" name="SongName" required />                
+                    <input type="text" class="ShortField" id="Mng-song-runtime" placeholder="0:00:00" name="RunTime"/>                
                     <input type="text" class="LongField" id="Mng-song-singer" placeholder="Singer" name="Singer"/>                
-                </td>
-                <td>
-                    <label for="Mng-song-leveled">Leveled:</label><br>
-                    <input type="checkbox" id="Mng-song-leveled" name="Leveled" Value="1"/>
-                </td>
-                <td>
-                    <label for="Mng-song-ready">Ready:</label><br>
-                    <input type="checkbox" id="Mng-song-ready" name="Ready" value="1"/>
-                </td>
-                <td>
-                    <input type="text" class="ShortField" id="Mng-song-volAdj" name="VolAdjustment" placeholder="Vol Adj"/>
-                </td>            
-                <!-- <td>
-                    <textarea id="Mng-song-description" placeholder="Description" name="description"></textarea>
-                </td> -->
+                    <input type="text" class="ShortField" id="Mng-song-volAdj" name="VolAdjustment" placeholder="Vol Adj"/>                
+                    <br>
+                    <label for="Mng-song-leveled">Leveled:</label>
+                    <input type="checkbox" id="Mng-song-leveled" name="Leveled" Value="1"/>                
+                    <label for="Mng-song-ready">Ready:</label>
+                    <input type="checkbox" id="Mng-song-ready" name="Ready" value="1"/>                
+                </td>                            
             </tr>
-            <tr>
-                <td colspan="2"><span id="ActionMsg"></span></td>
-                <td colspan="8" class="formButtons">
+            <tr>                
+                <td class="formButtons">
                     <button type="submit" class="formAction" id="Mng-song-form-submit">Add Song</button>
                     <button type="button" class="formAction" id="Mng-song-form-update">Update Song</button>                
                     <button type="button" class="formAction" id="Mng-song-form-clear" onclick="cleartheForm()">Clear Form</button>
-                    <button type="button" class="formAction" id="Mng-song-form-delete" onclick="deleteSong()">Delete Song</button>
-                    
+                    <button type="button" class="formAction" id="Mng-song-form-delete" onclick="deleteSong()">Delete Song</button>                    
+                    <span id="ActionMsg"></span>
                 </td>                
-            </tr>
-            <!-- <tr>
-                
-            </tr> -->
+            </tr>            
         </table>
     </form>    
     <br>
@@ -87,7 +65,7 @@
     >
         <fieldset>
             <legend>Select Song(s) to Upload</legend>
-            <span>Note: Song must be an .mp3 and the same name as the song title to be played from the home page!</span><br>
+            <span>Note: Song must be an .mp3 and the same name as the song title inorder to be played from the home page!</span><br>
             <input style="display:none" type="radio" id="vstfile" name="fileupload" value="song" checked/>            
             <input type="file" id="file" accept=".mp3" name="files" multiple/>
             <button type="submit" class="formAction" id="uploadBtn">Upload</button>

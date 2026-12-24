@@ -48,15 +48,21 @@ textarea {
     /* width: 20ch; */
 }
 
+span {
+    font-size: 1rem;
+    padding: 8px;
+}
 
 .SongPlayer {
     /* background: lightgrey; */
-    display: block;
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
     padding: 0px;
-    /* border: 3px solid #22222271;
-    border-radius: 10px; */
+    border: 2px solid #22222233;
+    border-radius: 10px;
     align-items: center;
-    justify-items: left;
+    justify-items: center;
 }
 
 i {
@@ -68,7 +74,7 @@ i {
     accent-color: whitesmoke;
     background: grey;
     color: black;
-    margin-bottom: 5px;
+    margin-bottom: 3px;
     padding: 0px;
     width: 70px;
     height: 10px;
@@ -105,7 +111,7 @@ select {
 }
 
 input[type="checkbox"] {
-    width: 5ch;
+    width: 3ch;
     margin: 8px 0px 10px 0px;
     text-align: left;
 }
@@ -118,11 +124,7 @@ input[type="checkbox"] {
     border-radius: 6px;
 }
 
-span {
-    font-size: 1rem;
-    padding: 8px;
-    overflow-wrap: anywhere;
-}
+
 
 .SearchText {
     font-size: 0.9rem;
@@ -279,6 +281,10 @@ td {
     background-color: grey;
 }
 
+/* .song-tbody td {
+    vertical-align: middle;
+} */
+
 .over {
     background-color: lightblue;
 }
@@ -426,6 +432,5 @@ td {
 .navbar .Selected {
     background: #bc2434;
 }
-
 
 /* Nav Bar */
