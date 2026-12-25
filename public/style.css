@@ -1,6 +1,12 @@
+:root {
+    --SongPlayerBGC: #888;
+    --textColor: whitesmoke;
+    --ActionBtnHoverColor: #bc2434;
+}
+
 body {
     background-color: darkgrey;
-    color: whitesmoke;
+    color: var(--textColor);
     font-family: sans-serif;
     margin: 0px 10px 10px 10px;
     padding: 10px;
@@ -24,7 +30,6 @@ html:has(dialog[open]:modal) {
 }
 
 a {
-    /* color: whitesmoke; */
     color: #222;
     text-decoration: none;
     font-weight: bold;
@@ -54,15 +59,17 @@ span {
 }
 
 .SongPlayer {
-    /* background: lightgrey; */
+    background: var(--SongPlayerBGC);
     display: flex;
     flex-direction: row;
     gap: 5px;
     padding: 0px;
     border: 2px solid #22222233;
     border-radius: 10px;
+    width: 80%;
+    justify-content: space-evenly;
     align-items: center;
-    justify-items: center;
+    /* justify-items: center; */
 }
 
 i {
@@ -71,7 +78,7 @@ i {
 }
 
 .range {
-    accent-color: whitesmoke;
+    accent-color: var(--textColor);
     background: grey;
     color: black;
     margin-bottom: 3px;
@@ -167,7 +174,7 @@ form {
 }
 
 .formdesign div {
-    color: whitesmoke;
+    color: var(--textColor);
     padding: 8px;
     align-items: start;
 }
@@ -185,14 +192,14 @@ legend {
     margin: 0px 0px 0px 10px;
     cursor: pointer;
     background: #222;
-    color: white;
+    color: var(--textColor);
     border: none;
     border-radius: 4px;
 }
 
 .formAction:hover,
 .Mng-buttons:hover {
-    background: #bc2434;
+    background: var(--ActionBtnHoverColor);
 }
 
 .midContainer {
@@ -202,7 +209,7 @@ legend {
 
 .msg {
     padding: 5px 0;
-    color: whitesmoke;
+    color: var(--textColor);
     /* border: 2px solid;     */
 }
 
@@ -256,7 +263,7 @@ table {
 .tHeader,
 th {
     background-color: hsla(0, 0%, 0%, 0.328);
-    color: whitesmoke;
+    color: var(--textColor);
     padding: 8px;
     /* border: 0.5px solid #443838; */
     border: 0.5px solid #777;
@@ -408,7 +415,7 @@ td {
 }
 
 .navbar a {
-    color: whitesmoke;
+    color: var(--textColor);
     text-decoration: none;
     padding: 15px;
     display: block;
@@ -417,7 +424,7 @@ td {
 }
 
 .navbar li:hover {
-    background: #bc2434;
+    background: var(--ActionBtnHoverColor);
 }
 
 .navbar li {
@@ -430,7 +437,7 @@ td {
 }
 
 .navbar .Selected {
-    background: #bc2434;
+    background: var(--ActionBtnHoverColor);
 }
 
 /* Nav Bar */
