@@ -66,8 +66,9 @@ span {
     padding: 0px;
     border: 2px solid #22222233;
     border-radius: 10px;
-    width: 80%;
-    justify-content: space-evenly;
+    width: auto;
+    justify-content: space-around;
+    /* justify-content: center; */
     align-items: center;
     /* justify-items: center; */
 }
